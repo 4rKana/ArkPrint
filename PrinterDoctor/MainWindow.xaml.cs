@@ -44,10 +44,11 @@ public partial class MainWindow : Window
         await RunBusyAsync("Mendeteksi sistem, printer, dan driver...", async () =>
         {
             _osInfo = await Task.Run(SystemHelper.GetOsEnvironmentInfo);
-            TxtOsInfo.Text = $"{_osInfo.WindowsName}  •  {(_osInfo.IsAdministrator ? "Administrator" : "Non-Admin")}";
+            TxtOsInfo.Text = $"{_osInfo.WindowsName}  [{_osInfo.MachineName}]";
             TxtLocalIp.Text = $"IP: {_osInfo.PrimaryIp}";
+            TxtAdminBadge.Text = _osInfo.IsAdministrator ? "Administrator" : "Non-Admin";
 
-            AppendLog($"PrinterDoctor v2.0 siap. Sistem: {_osInfo.WindowsName} | IP Lokal: {_osInfo.PrimaryIp}");
+            AppendLog($"PrinterDoctor 2.0 siap. Sistem: {_osInfo.WindowsName} | IP Lokal: {_osInfo.PrimaryIp}");
             if (!_osInfo.IsAdministrator)
             {
                 AppendLog("[PERINGATAN] Aplikasi tidak berjalan sebagai Administrator. Beberapa perbaikan mungkin gagal.");
@@ -73,7 +74,7 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             AppendLog($"[ERROR] {ex.Message}");
-            MessageBox.Show($"Terjadi kesalahan:\n{ex.Message}", "PrinterDoctor", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show($"Terjadi kesalahan:\n{ex.Message}", "PrinterDoctor 2.0", MessageBoxButton.OK, MessageBoxImage.Error);
         }
         finally
         {
@@ -86,6 +87,14 @@ public partial class MainWindow : Window
 
     private void SetControlsEnabled(bool enabled)
     {
+        TbScanClient.IsEnabled = enabled;
+        TbFixClient.IsEnabled = enabled;
+        TbHostMode.IsEnabled = enabled;
+        TbLanMode.IsEnabled = enabled;
+        TbCleanSpooler.IsEnabled = enabled;
+        TbCatalog.IsEnabled = enabled;
+        TbEvents.IsEnabled = enabled;
+
         BtnClientScan.IsEnabled = enabled;
         BtnClientFixAll.IsEnabled = enabled;
         BtnInstallAutoReconnect.IsEnabled = enabled;
@@ -124,7 +133,7 @@ public partial class MainWindow : Window
         _cachedPrinters = await _diagnostics.GetPrintersAsync();
 
         GridPrinters.ItemsSource = _cachedPrinters;
-        TxtSpoolerSummary.Text = $"Status Print Spooler: {state}   |   File Antrean Macet: {(stuck >= 0 ? stuck : 0)}   |   Total Printer: {_cachedPrinters.Count}";
+        TxtSpoolerSummary.Text = $"Spooler: {state}  |  Antrean Macet: {(stuck >= 0 ? stuck : 0)}  |  Total Printer: {_cachedPrinters.Count}";
 
         var hostNames = _cachedPrinters
             .Where(p => !p.Name.StartsWith(@"\\", StringComparison.OrdinalIgnoreCase))
@@ -134,7 +143,6 @@ public partial class MainWindow : Window
         if (hostNames.Count > 0 && CmbHostPrinters.SelectedIndex < 0)
             CmbHostPrinters.SelectedIndex = 0;
 
-        // Populate WSD / convertible printers dropdown (prioritize WSD ports first)
         var wsdOrdered = _cachedPrinters
             .OrderByDescending(p => p.IsWsdPort)
             .ThenBy(p => p.Name)
@@ -155,6 +163,60 @@ public partial class MainWindow : Window
             if (CmbDrivers.SelectedIndex < 0) CmbDrivers.SelectedIndex = 0;
             if (CmbLanDrivers.SelectedIndex < 0) CmbLanDrivers.SelectedIndex = 0;
         }
+    }
+
+    // --- MENU BAR & WINRAR TOOLBAR SHORTCUTS ---
+
+    private void MenuExit_Click(object sender, RoutedEventArgs e) => Close();
+
+    private void MenuAbout_Click(object sender, RoutedEventArgs e)
+    {
+        MessageBox.Show(
+            "PrinterDoctor v2.0 (Classic Edition)\n" +
+            "Utilitas Diagnosis & Perbaikan Printer Jaringan Windows 10 / 11\n\n" +
+            "Mendukung 15 kode error utama:\n" +
+            "• Sharing & RPC: 0x0000011b, 0x00000709, 0x00000bc4, 0x00000005, 0x0000052e\n" +
+            "• Jaringan & Service: 0x000006ba, 0x000006d9, 0x00000040, 0x00000035 (Error 53)\n" +
+            "• Driver & Spooler: 0x00000002, 0x0000007c/7e, 0x000003e3\n" +
+            "• LAN/Wi-Fi: WSD Offline, Timeout 9100/LPR 515, IPP/CUPS 401/403/404",
+            "Tentang PrinterDoctor 2.0",
+            MessageBoxButton.OK,
+            MessageBoxImage.Information);
+    }
+
+    private void ToolbarScanClient_Click(object sender, RoutedEventArgs e)
+    {
+        MainTabs.SelectedIndex = 0;
+        BtnClientScan_Click(sender, e);
+    }
+
+    private void ToolbarFixClient_Click(object sender, RoutedEventArgs e)
+    {
+        MainTabs.SelectedIndex = 0;
+        BtnClientFixAll_Click(sender, e);
+    }
+
+    private void ToolbarScanServer_Click(object sender, RoutedEventArgs e)
+    {
+        MainTabs.SelectedIndex = 1;
+        BtnServerScan_Click(sender, e);
+    }
+
+    private void ToolbarScanLan_Click(object sender, RoutedEventArgs e)
+    {
+        MainTabs.SelectedIndex = 2;
+        BtnLanScan_Click(sender, e);
+    }
+
+    private void ToolbarCatalog_Click(object sender, RoutedEventArgs e)
+    {
+        MainTabs.SelectedIndex = 4;
+    }
+
+    private void ToolbarEvents_Click(object sender, RoutedEventArgs e)
+    {
+        MainTabs.SelectedIndex = 5;
+        BtnLoadEvents_Click(sender, e);
     }
 
     // --- HEADER ---
@@ -443,8 +505,8 @@ public partial class MainWindow : Window
 
         if (selected.ActionKey == "INFO_OPEN_LAN_TAB")
         {
-            MainTabs.SelectedIndex = 2; // Switch directly to Printer LAN / Wi-Fi & IPP tab
-            AppendLog("Dialihkan ke Tab 'Printer LAN / Wi-Fi & IPP' untuk menguji Port 631 (401/403/404).");
+            MainTabs.SelectedIndex = 2;
+            AppendLog("Dialihkan ke Tab 'Printer LAN / WSD / IPP' untuk menguji Port 631 (401/403/404).");
             return;
         }
 

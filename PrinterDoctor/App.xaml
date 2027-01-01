@@ -7,63 +7,123 @@
         <conv:StatusToBackgroundConverter x:Key="StatusBgConverter"/>
         <conv:StatusToForegroundConverter x:Key="StatusFgConverter"/>
 
-        <SolidColorBrush x:Key="BgCanvas" Color="#F3F5F9"/>
-        <SolidColorBrush x:Key="BgCard" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="BorderSubtle" Color="#E2E8F0"/>
-        <SolidColorBrush x:Key="TextPrimary" Color="#0F172A"/>
-        <SolidColorBrush x:Key="TextMuted" Color="#475569"/>
-        <SolidColorBrush x:Key="AccentBlue" Color="#2563EB"/>
-        <SolidColorBrush x:Key="AccentGreen" Color="#16A34A"/>
-        <SolidColorBrush x:Key="AccentDanger" Color="#DC2626"/>
+        <!-- Classic Windows 2000 / XP / WinRAR Palette -->
+        <SolidColorBrush x:Key="ClassicFace" Color="#ECE9D8"/>
+        <SolidColorBrush x:Key="ClassicFaceDark" Color="#D4D0C8"/>
+        <SolidColorBrush x:Key="ClassicHighlight" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="ClassicShadow" Color="#808080"/>
+        <SolidColorBrush x:Key="ClassicDarkShadow" Color="#404040"/>
+        <SolidColorBrush x:Key="ClassicNavy" Color="#0A246A"/>
+        <SolidColorBrush x:Key="ClassicBlue" Color="#316AC5"/>
+        <SolidColorBrush x:Key="ClassicText" Color="#000000"/>
+        <SolidColorBrush x:Key="ClassicTextMuted" Color="#333333"/>
 
+        <LinearGradientBrush x:Key="ClassicTitleGradient" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#0A246A" Offset="0.0"/>
+            <GradientStop Color="#3A6EA5" Offset="0.65"/>
+            <GradientStop Color="#A6CAF0" Offset="1.0"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="ClassicToolbarBg" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FAF9F5" Offset="0.0"/>
+            <GradientStop Color="#ECE9D8" Offset="0.6"/>
+            <GradientStop Color="#DDD9C6" Offset="1.0"/>
+        </LinearGradientBrush>
+
+        <!-- Classic 3D Sunken TextBox -->
         <Style TargetType="TextBox">
-            <Setter Property="Padding" Value="8,6"/>
-            <Setter Property="BorderBrush" Value="#CBD5E1"/>
-            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Padding" Value="4,3"/>
             <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#000000"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border BorderBrush="#808080" BorderThickness="1,1,0,0" Background="#FFFFFF">
+                            <Border BorderBrush="#FFFFFF" BorderThickness="0,0,1,1">
+                                <Border BorderBrush="#404040" BorderThickness="1,1,0,0">
+                                    <Border BorderBrush="#D4D0C8" BorderThickness="0,0,1,1">
+                                        <ScrollViewer x:Name="PART_ContentHost" Margin="1"/>
+                                    </Border>
+                                </Border>
+                            </Border>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
+        <!-- Classic 3D Sunken PasswordBox -->
         <Style TargetType="PasswordBox">
-            <Setter Property="Padding" Value="8,6"/>
-            <Setter Property="BorderBrush" Value="#CBD5E1"/>
-            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Padding" Value="4,3"/>
             <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#000000"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border BorderBrush="#808080" BorderThickness="1,1,0,0" Background="#FFFFFF">
+                            <Border BorderBrush="#FFFFFF" BorderThickness="0,0,1,1">
+                                <Border BorderBrush="#404040" BorderThickness="1,1,0,0">
+                                    <Border BorderBrush="#D4D0C8" BorderThickness="0,0,1,1">
+                                        <ScrollViewer x:Name="PART_ContentHost" Margin="1"/>
+                                    </Border>
+                                </Border>
+                            </Border>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
         <Style TargetType="ComboBox">
-            <Setter Property="Padding" Value="8,5"/>
-            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Padding" Value="4,3"/>
             <Setter Property="Background" Value="#FFFFFF"/>
-            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderBrush" Value="#7F9DB9"/>
+            <Setter Property="BorderThickness" Value="1"/>
         </Style>
 
-        <Style x:Key="BaseButton" TargetType="Button">
-            <Setter Property="Padding" Value="14,7"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="BorderThickness" Value="0"/>
+        <!-- Classic 3D Raised Button (Win98 / Win2000 / WinRAR) -->
+        <Style x:Key="ClassicButton" TargetType="Button">
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Foreground" Value="#000000"/>
+            <Setter Property="Background" Value="#ECE9D8"/>
+            <Setter Property="Padding" Value="11,4"/>
+            <Setter Property="MinHeight" Value="24"/>
+            <Setter Property="Cursor" Value="Arrow"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bd"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="6"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Border x:Name="OuterTopLeft" BorderBrush="#FFFFFF" BorderThickness="1,1,0,0" Background="{TemplateBinding Background}">
+                            <Border x:Name="OuterBottomRight" BorderBrush="#404040" BorderThickness="0,0,1,1">
+                                <Border x:Name="InnerTopLeft" BorderBrush="#F5F4EA" BorderThickness="1,1,0,0">
+                                    <Border x:Name="InnerBottomRight" BorderBrush="#808080" BorderThickness="0,0,1,1" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter x:Name="ContentSite" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </Border>
+                            </Border>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Opacity" Value="0.9"/>
+                                <Setter Property="Background" Value="#F5F3E6"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="OuterTopLeft" Property="BorderBrush" Value="#404040"/>
+                                <Setter TargetName="OuterBottomRight" Property="BorderBrush" Value="#FFFFFF"/>
+                                <Setter TargetName="InnerTopLeft" Property="BorderBrush" Value="#808080"/>
+                                <Setter TargetName="InnerBottomRight" Property="BorderBrush" Value="#D4D0C8"/>
+                                <Setter TargetName="ContentSite" Property="Margin" Value="1,1,-1,-1"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="Bd" Property="Opacity" Value="0.45"/>
+                                <Setter Property="Foreground" Value="#808080"/>
+                                <Setter Property="Opacity" Value="0.8"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -71,53 +131,165 @@
             </Setter>
         </Style>
 
-        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
-            <Setter Property="Background" Value="{StaticResource AccentBlue}"/>
-            <Setter Property="Foreground" Value="White"/>
+        <!-- Classic Primary / Action Button (Bold Navy Accent) -->
+        <Style x:Key="ClassicPrimaryButton" TargetType="Button" BasedOn="{StaticResource ClassicButton}">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#0A246A"/>
         </Style>
 
-        <Style x:Key="SuccessButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
-            <Setter Property="Background" Value="{StaticResource AccentGreen}"/>
-            <Setter Property="Foreground" Value="White"/>
+        <!-- Classic Green Fix Button -->
+        <Style x:Key="ClassicSuccessButton" TargetType="Button" BasedOn="{StaticResource ClassicButton}">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#006600"/>
         </Style>
 
-        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
-            <Setter Property="Background" Value="{StaticResource AccentDanger}"/>
-            <Setter Property="Foreground" Value="White"/>
+        <!-- Classic Red Danger Button -->
+        <Style x:Key="ClassicDangerButton" TargetType="Button" BasedOn="{StaticResource ClassicButton}">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#A80000"/>
         </Style>
 
-        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
-            <Setter Property="Background" Value="#E2E8F0"/>
-            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+        <!-- WinRAR-Style Flat 3D Hover Toolbar Icon Button -->
+        <Style x:Key="WinRarToolbarButton" TargetType="Button">
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="10.5"/>
+            <Setter Property="Foreground" Value="#000000"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="MinWidth" Value="74"/>
+            <Setter Property="Margin" Value="1,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="BdOuter" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1">
+                            <Border x:Name="BdInner" BorderBrush="Transparent" BorderThickness="1" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter x:Name="ContentSite" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BdOuter" Property="Background" Value="#FFFDF5"/>
+                                <Setter TargetName="BdOuter" Property="BorderBrush" Value="#316AC5"/>
+                                <Setter TargetName="BdInner" Property="BorderBrush" Value="#C1D2EE"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="BdOuter" Property="Background" Value="#C1D2EE"/>
+                                <Setter TargetName="BdOuter" Property="BorderBrush" Value="#0A246A"/>
+                                <Setter TargetName="ContentSite" Property="Margin" Value="1,1,-1,-1"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
-        <Style TargetType="DataGrid">
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+        <!-- Classic Etched GroupBox -->
+        <Style TargetType="GroupBox">
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Foreground" Value="#0A246A"/>
+            <Setter Property="BorderBrush" Value="#A0A0A0"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="RowBackground" Value="White"/>
-            <Setter Property="AlternatingRowBackground" Value="#F8FAFC"/>
-            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
-            <Setter Property="HorizontalGridLinesBrush" Value="#E2E8F0"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+
+        <!-- Classic Windows 2000/XP TabItem -->
+        <Style TargetType="TabItem">
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Foreground" Value="#000000"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="TabBorder"
+                                Background="#D4D0C8"
+                                BorderBrush="#808080"
+                                BorderThickness="1,1,1,0"
+                                Margin="0,2,2,0"
+                                Padding="{TemplateBinding Padding}">
+                            <Border x:Name="TabHighlight" BorderBrush="#FFFFFF" BorderThickness="1,1,0,0" Margin="-10,-4,-10,-4" Padding="10,4">
+                                <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="TabBorder" Property="Background" Value="#ECE9D8"/>
+                                <Setter TargetName="TabBorder" Property="Margin" Value="0,0,2,-1"/>
+                                <Setter TargetName="TabBorder" Property="BorderBrush" Value="#404040"/>
+                                <Setter TargetName="TabHighlight" Property="BorderBrush" Value="#F5A623"/>
+                                <Setter TargetName="TabHighlight" Property="BorderThickness" Value="0,2,0,0"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Panel.ZIndex" Value="10"/>
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsMouseOver" Value="True"/>
+                                    <Condition Property="IsSelected" Value="False"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="TabBorder" Property="Background" Value="#E2DFD4"/>
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Classic Menu Bar -->
+        <Style TargetType="Menu">
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Background" Value="#ECE9D8"/>
+            <Setter Property="Foreground" Value="#000000"/>
+        </Style>
+
+        <!-- Classic Sunken 3D DataGrid (ListView Explorer 2000 Style) -->
+        <Style TargetType="DataGrid">
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#808080"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="RowBackground" Value="#FFFFFF"/>
+            <Setter Property="AlternatingRowBackground" Value="#F5F5F0"/>
+            <Setter Property="GridLinesVisibility" Value="All"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#DCDCDC"/>
+            <Setter Property="VerticalGridLinesBrush" Value="#E5E5E5"/>
             <Setter Property="HeadersVisibility" Value="Column"/>
             <Setter Property="AutoGenerateColumns" Value="False"/>
             <Setter Property="IsReadOnly" Value="True"/>
             <Setter Property="CanUserAddRows" Value="False"/>
-            <Setter Property="FontSize" Value="12.5"/>
             <Setter Property="SelectionMode" Value="Single"/>
         </Style>
 
         <Style TargetType="DataGridColumnHeader">
-            <Setter Property="Background" Value="#F1F5F9"/>
-            <Setter Property="Foreground" Value="#334155"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Padding" Value="10,8"/>
-            <Setter Property="BorderBrush" Value="#E2E8F0"/>
-            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#000000"/>
+            <Setter Property="Background" Value="#ECE9D8"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="BorderBrush" Value="#808080"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridColumnHeader">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="#FFFFFF" BorderThickness="1,1,0,0">
+                            <Border BorderBrush="#808080" BorderThickness="0,0,1,1" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
         <Style TargetType="DataGridCell">
-            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="Padding" Value="6,4"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="Template">
@@ -129,6 +301,20 @@
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#316AC5"/>
+                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Classic Chunky Blue ProgressBar -->
+        <Style TargetType="ProgressBar">
+            <Setter Property="Foreground" Value="#0A246A"/>
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#808080"/>
+            <Setter Property="BorderThickness" Value="1"/>
         </Style>
     </Application.Resources>
 </Application>
