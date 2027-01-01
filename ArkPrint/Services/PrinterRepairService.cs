@@ -2,7 +2,7 @@ using System.IO;
 using System.Text;
 using Microsoft.Win32;
 
-namespace PrinterDoctor.Services;
+namespace ArkPrint.Services;
 
 public class PrinterRepairService
 {
@@ -549,8 +549,8 @@ public class PrinterRepairService
             """;
         await SystemHelper.RunPowerShellAsync(fwPs, 20000);
 
-        await SystemHelper.RunCommandAsync("netsh.exe", "advfirewall firewall delete rule name=\"PrinterDoctor Allow Cross-Subnet\"", 10000);
-        await SystemHelper.RunCommandAsync("netsh.exe", "advfirewall firewall add rule name=\"PrinterDoctor Allow Cross-Subnet\" dir=in action=allow protocol=TCP localport=135,139,445 remoteip=any", 10000);
+        await SystemHelper.RunCommandAsync("netsh.exe", "advfirewall firewall delete rule name=\"ArkPrint Allow Cross-Subnet\"", 10000);
+        await SystemHelper.RunCommandAsync("netsh.exe", "advfirewall firewall add rule name=\"ArkPrint Allow Cross-Subnet\" dir=in action=allow protocol=TCP localport=135,139,445 remoteip=any", 10000);
 
         log("Menerapkan fix Registry Host (RPC, Point-and-Print, & SMB Server)...");
         SystemHelper.WriteDwordRegistry(RegistryHive.LocalMachine, @"SYSTEM\CurrentControlSet\Control\Print", "RpcAuthnLevelPrivacyEnabled", 0);

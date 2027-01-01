@@ -1,7 +1,7 @@
 using System.Windows;
 using System.Windows.Threading;
 
-namespace PrinterDoctor;
+namespace ArkPrint;
 
 public partial class App : Application
 {
@@ -14,7 +14,7 @@ public partial class App : Application
     {
         MessageBox.Show(
             $"Terjadi error tak terduga:\n{e.Exception.Message}",
-            "PrinterDoctor 2.0",
+            "ArkPrint 2.0",
             MessageBoxButton.OK,
             MessageBoxImage.Warning);
         e.Handled = true;

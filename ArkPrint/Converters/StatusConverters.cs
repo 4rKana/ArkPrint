@@ -1,9 +1,9 @@
 using System.Globalization;
 using System.Windows.Data;
 using System.Windows.Media;
-using PrinterDoctor.Models;
+using ArkPrint.Models;
 
-namespace PrinterDoctor.Converters;
+namespace ArkPrint.Converters;
 
 public class StatusToBackgroundConverter : IValueConverter
 {

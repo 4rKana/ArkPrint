@@ -1,7 +1,7 @@
-<Window x:Class="PrinterDoctor.MainWindow"
+<Window x:Class="ArkPrint.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="PrinterDoctor 2.0 - [Diagnosis &amp; Perbaikan Printer Jaringan]"
+        Title="ArkPrint 2.0 - [Diagnosis &amp; Perbaikan Printer Jaringan]"
         Height="640" Width="1040" MinHeight="500" MinWidth="780"
         ResizeMode="CanResize"
         WindowStyle="SingleBorderWindow"
@@ -47,7 +47,7 @@
                 <MenuItem Header="_Bantuan">
                     <MenuItem Header="_Kamus &amp; Fix 15 Kode Error" Click="ToolbarCatalog_Click"/>
                     <Separator/>
-                    <MenuItem Header="_Tentang PrinterDoctor..." Click="MenuAbout_Click"/>
+                    <MenuItem Header="_Tentang ArkPrint..." Click="MenuAbout_Click"/>
                 </MenuItem>
             </Menu>
         </Border>
@@ -165,7 +165,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="PrinterDoctor 2.0" Foreground="#FFFFFF" FontWeight="Bold" FontSize="12.5"/>
+                    <TextBlock Text="ArkPrint 2.0" Foreground="#FFFFFF" FontWeight="Bold" FontSize="12.5"/>
                     <TextBlock Text="  |  " Foreground="#C1D2EE"/>
                     <TextBlock x:Name="TxtOsInfo" Text="OS: Mendeteksi..." Foreground="#FFFFFF" FontSize="11.5"/>
                 </StackPanel>

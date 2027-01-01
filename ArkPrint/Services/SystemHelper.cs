@@ -6,9 +6,9 @@ using System.Net.Sockets;
 using System.Security.Principal;
 using System.Text;
 using Microsoft.Win32;
-using PrinterDoctor.Models;
+using ArkPrint.Models;
 
-namespace PrinterDoctor.Services;
+namespace ArkPrint.Services;
 
 public record CommandResult(int ExitCode, string StandardOutput, string StandardError);
 public record HttpProbeResult(bool Reachable, int StatusCode, string StatusText, string Detail);

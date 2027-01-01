@@ -7,10 +7,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <AssemblyName>PrinterDoctor</AssemblyName>
-    <RootNamespace>PrinterDoctor</RootNamespace>
+    <AssemblyName>ArkPrint</AssemblyName>
+    <RootNamespace>ArkPrint</RootNamespace>
     <Version>2.0.0</Version>
-    <Product>PrinterDoctor v2.0 - Diagnosis &amp; Perbaikan Printer Jaringan</Product>
+    <Product>ArkPrint v2.0 - Diagnosis &amp; Perbaikan Printer Jaringan</Product>
   </PropertyGroup>
 
 </Project>

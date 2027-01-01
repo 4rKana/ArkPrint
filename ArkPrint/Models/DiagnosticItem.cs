@@ -1,4 +1,4 @@
-namespace PrinterDoctor.Models;
+namespace ArkPrint.Models;
 
 public enum DiagnosticStatus
 {

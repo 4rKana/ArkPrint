@@ -2,10 +2,10 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
-using PrinterDoctor.Models;
-using PrinterDoctor.Services;
+using ArkPrint.Models;
+using ArkPrint.Services;
 
-namespace PrinterDoctor;
+namespace ArkPrint;
 
 public partial class MainWindow : Window
 {
@@ -50,7 +50,7 @@ public partial class MainWindow : Window
             TxtLocalIp.Text = $"IP: {_osInfo.PrimaryIp}";
             TxtAdminBadge.Text = _osInfo.IsAdministrator ? "Administrator" : "Non-Admin";
 
-            AppendLog($"PrinterDoctor 2.0 siap. Sistem: {_osInfo.WindowsName} | IP Lokal: {_osInfo.PrimaryIp}");
+            AppendLog($"ArkPrint 2.0 siap. Sistem: {_osInfo.WindowsName} | IP Lokal: {_osInfo.PrimaryIp}");
             if (!_osInfo.IsAdministrator)
             {
                 AppendLog("[PERINGATAN] Aplikasi tidak berjalan sebagai Administrator. Beberapa perbaikan mungkin gagal.");
@@ -76,7 +76,7 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             AppendLog($"[ERROR] {ex.Message}");
-            MessageBox.Show($"Terjadi kesalahan:\n{ex.Message}", "PrinterDoctor 2.0", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show($"Terjadi kesalahan:\n{ex.Message}", "ArkPrint 2.0", MessageBoxButton.OK, MessageBoxImage.Error);
         }
         finally
         {
@@ -174,14 +174,14 @@ public partial class MainWindow : Window
     private void MenuAbout_Click(object sender, RoutedEventArgs e)
     {
         MessageBox.Show(
-            "PrinterDoctor v2.0 (Classic Edition)\n" +
+            "ArkPrint v2.0 (Classic Edition)\n" +
             "Utilitas Diagnosis & Perbaikan Printer Jaringan Windows 10 / 11\n\n" +
             "Mendukung 15 kode error utama:\n" +
             "• Sharing & RPC: 0x0000011b, 0x00000709, 0x00000bc4, 0x00000005, 0x0000052e\n" +
             "• Jaringan & Service: 0x000006ba, 0x000006d9, 0x00000040, 0x00000035 (Error 53)\n" +
             "• Driver & Spooler: 0x00000002, 0x0000007c/7e, 0x000003e3\n" +
             "• LAN/Wi-Fi: WSD Offline, Timeout 9100/LPR 515, IPP/CUPS 401/403/404",
-            "Tentang PrinterDoctor 2.0",
+            "Tentang ArkPrint 2.0",
             MessageBoxButton.OK,
             MessageBoxImage.Information);
     }

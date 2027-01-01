@@ -1,4 +1,4 @@
-# PrinterDoctor
+# ArkPrint
 
 Aplikasi desktop Windows (**C# / .NET 8 WPF**) dan kumpulan script bantu untuk **mendeteksi dan memperbaiki error koneksi printer jaringan** (Windows 10 ↔ Windows 11, Printer LAN/Wi-Fi, WSD, Port 9100, LPR 515, dan IPP/CUPS 631).
 
@@ -22,7 +22,7 @@ Aplikasi desktop Windows (**C# / .NET 8 WPF**) dan kumpulan script bantu untuk *
 
 ## Isi Repository
 
-- `PrinterDoctor/` — Source code aplikasi C# (.NET 8 WPF).
+- `ArkPrint/` — Source code aplikasi C# (.NET 8 WPF).
 - `printer.bat` — Script batch cepat untuk menghubungkan printer jaringan (Win 11 → Win 10).
 - `fix_printer_hilang.bat` — Script batch penanganan printer hilang setelah restart Print Spooler (Global `/ga`, Local Port, & Auto-Reconnect).
 
@@ -31,14 +31,14 @@ Aplikasi desktop Windows (**C# / .NET 8 WPF**) dan kumpulan script bantu untuk *
 Membutuhkan **.NET 8 SDK** di Windows:
 
 ```powershell
-dotnet build .\PrinterDoctor\PrinterDoctor.csproj -c Release
-dotnet publish .\PrinterDoctor\PrinterDoctor.csproj -c Release -o .\PrinterDoctor\publish
+dotnet build .\ArkPrint\ArkPrint.csproj -c Release
+dotnet publish .\ArkPrint\ArkPrint.csproj -c Release -o .\ArkPrint\publish
 ```
 
 Untuk membuat 1 file `.exe` mandiri (tanpa perlu .NET Runtime di PC tujuan, memerlukan koneksi internet saat publish):
 
 ```powershell
-dotnet publish .\PrinterDoctor\PrinterDoctor.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o .\PrinterDoctor\publish-standalone
+dotnet publish .\ArkPrint\ArkPrint.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o .\ArkPrint\publish-standalone
 ```
 
-Jalankan `PrinterDoctor.exe` (otomatis meminta izin **Administrator / UAC**).
+Jalankan `ArkPrint.exe` (otomatis meminta izin **Administrator / UAC**).

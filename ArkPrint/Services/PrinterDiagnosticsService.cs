@@ -1,8 +1,8 @@
 using System.Text.Json;
 using Microsoft.Win32;
-using PrinterDoctor.Models;
+using ArkPrint.Models;
 
-namespace PrinterDoctor.Services;
+namespace ArkPrint.Services;
 
 public class PrinterDiagnosticsService
 {
