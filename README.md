@@ -1,6 +1,12 @@
 # ArkPrint
 
-Aplikasi desktop Windows (**C# / .NET 8 WPF**) dan kumpulan script bantu untuk **mendeteksi dan memperbaiki error koneksi printer jaringan** (Windows 10 ↔ Windows 11, Printer LAN/Wi-Fi, WSD, Port 9100, LPR 515, dan IPP/CUPS 631).
+Aplikasi desktop Windows (**C# / .NET 8 WPF**, gaya klasik 2000-an / WinRAR, bahasa **ID & EN**) dan kumpulan script bantu untuk **mendeteksi dan memperbaiki 15 error koneksi printer jaringan** (Windows 10 ↔ Windows 11, Printer LAN/Wi-Fi, WSD, Port 9100, LPR 515, dan IPP/CUPS 631).
+
+## Unduh Versi Siap Pakai (Standalone `.exe`)
+
+Tidak perlu install .NET 8 atau compile sendiri — langsung unduh 1 file `ArkPrint.exe` mandiri di halaman **Releases**:
+
+- **Download:** https://github.com/4rKana/ArkPrint/releases/latest
 
 ## Fitur Utama (v2.0)
 
