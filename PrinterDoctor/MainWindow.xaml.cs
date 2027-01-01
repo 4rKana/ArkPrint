@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using PrinterDoctor.Models;
@@ -219,12 +221,66 @@ public partial class MainWindow : Window
         BtnLoadEvents_Click(sender, e);
     }
 
+    private bool TryCopyToClipboard(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+            return false;
+
+        // 1. Try WPF Clipboard with retries (avoids CLIPBRD_E_CANT_OPEN 0x800401D0 crash)
+        for (int attempt = 0; attempt < 5; attempt++)
+        {
+            try
+            {
+                Clipboard.SetDataObject(text, true);
+                return true;
+            }
+            catch (ExternalException)
+            {
+                Thread.Sleep(50);
+            }
+            catch
+            {
+                break;
+            }
+        }
+
+        // 2. Fallback via native Windows clip.exe
+        try
+        {
+            using var proc = new Process();
+            proc.StartInfo = new ProcessStartInfo
+            {
+                FileName = "clip.exe",
+                RedirectStandardInput = true,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+            proc.Start();
+            proc.StandardInput.Write(text);
+            proc.StandardInput.Close();
+            proc.WaitForExit(3000);
+            return proc.ExitCode == 0;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     // --- HEADER ---
 
     private void BtnCopyIp_Click(object sender, RoutedEventArgs e)
     {
-        Clipboard.SetText(_osInfo.PrimaryIp);
-        AppendLog($"IP lokal disalin ke clipboard: {_osInfo.PrimaryIp}");
+        var ip = _osInfo.PrimaryIp;
+        if (TryCopyToClipboard(ip))
+        {
+            AppendLog($"IP lokal disalin ke clipboard: {ip}");
+            TxtStatusFooter.Text = $"IP {ip} disalin ke clipboard.";
+        }
+        else
+        {
+            AppendLog("[PERINGATAN] Gagal menyalin IP karena clipboard sedang dipakai aplikasi lain.");
+        }
     }
 
     // --- TAB 1: MODE CLIENT ---
@@ -359,9 +415,15 @@ public partial class MainWindow : Window
         var info = shared.Count > 0
             ? $"IP Host: {_osInfo.PrimaryIp}\r\nPrinter Share:\r\n" + string.Join("\r\n", shared)
             : $"IP Host: {_osInfo.PrimaryIp}\r\n(Belum ada printer yang di-share)";
-        Clipboard.SetText(info);
-        AppendLog("Info Host disalin ke clipboard.");
-        MessageBox.Show(info, "Info Host Disalin", MessageBoxButton.OK, MessageBoxImage.Information);
+        if (TryCopyToClipboard(info))
+        {
+            AppendLog("Info Host disalin ke clipboard.");
+            MessageBox.Show(info, "Info Host Disalin", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        else
+        {
+            AppendLog("[PERINGATAN] Gagal menyalin Info Host ke clipboard.");
+        }
     }
 
     // --- TAB 3: PRINTER LAN / WI-FI & IPP ---
@@ -536,8 +598,10 @@ public partial class MainWindow : Window
 
     private void BtnCopyLog_Click(object sender, RoutedEventArgs e)
     {
-        if (!string.IsNullOrEmpty(TxtLog.Text))
-            Clipboard.SetText(TxtLog.Text);
+        if (!string.IsNullOrEmpty(TxtLog.Text) && TryCopyToClipboard(TxtLog.Text))
+        {
+            TxtStatusFooter.Text = "Log aktivitas disalin ke clipboard.";
+        }
     }
 
     private void BtnClearLog_Click(object sender, RoutedEventArgs e)
