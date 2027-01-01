@@ -1,0 +1,141 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Window & Menu -->
+    <sys:String x:Key="Str_WindowTitle">ArkPrint 2.0 - [Diagnosis &amp; Perbaikan Printer Jaringan]</sys:String>
+    <sys:String x:Key="Str_MenuFile">_File</sys:String>
+    <sys:String x:Key="Str_MenuCopyIp">Salin Alamat _IP Lokal</sys:String>
+    <sys:String x:Key="Str_MenuCopyHost">Salin _Info Host (IP &amp; Share)</sys:String>
+    <sys:String x:Key="Str_MenuExit">_Keluar</sys:String>
+
+    <sys:String x:Key="Str_MenuDiag">_Diagnosis</sys:String>
+    <sys:String x:Key="Str_MenuScanClient">Scan Mode _Client (SMB)</sys:String>
+    <sys:String x:Key="Str_MenuScanServer">Scan Mode _Server / Host</sys:String>
+    <sys:String x:Key="Str_MenuScanLan">Scan Printer _LAN / WSD / IPP 631</sys:String>
+    <sys:String x:Key="Str_MenuEvents">Muat Log _Event Viewer Windows</sys:String>
+
+    <sys:String x:Key="Str_MenuTools">_Alat Perbaikan</sys:String>
+    <sys:String x:Key="Str_MenuFixClient">Perbaiki &amp; Sambungkan _Client Otomatis</sys:String>
+    <sys:String x:Key="Str_MenuFixHost">Perbaiki Konfigurasi _Host / Server</sys:String>
+    <sys:String x:Key="Str_MenuResetSpool">Bersihkan Antrean &amp; _Restart Spooler</sys:String>
+    <sys:String x:Key="Str_MenuFixDriver">Fix Driver (_mscms.dll) &amp; Cache CSR</sys:String>
+    <sys:String x:Key="Str_MenuDisableSnmp">Matikan _SNMP di Semua Port TCP/IP</sys:String>
+
+    <sys:String x:Key="Str_MenuLang">_Bahasa</sys:String>
+    <sys:String x:Key="Str_MenuHelp">_Bantuan</sys:String>
+    <sys:String x:Key="Str_MenuCatalog">_Kamus &amp; Fix 15 Kode Error</sys:String>
+    <sys:String x:Key="Str_MenuAbout">_Tentang ArkPrint...</sys:String>
+
+    <!-- Toolbar -->
+    <sys:String x:Key="Str_TbScanClient">Scan Client</sys:String>
+    <sys:String x:Key="Str_TbFix">Perbaiki</sys:String>
+    <sys:String x:Key="Str_TbHost">Mode Host</sys:String>
+    <sys:String x:Key="Str_TbLan">LAN / WSD</sys:String>
+    <sys:String x:Key="Str_TbResetSpool">Reset Spool</sys:String>
+    <sys:String x:Key="Str_TbCatalog">15 Error</sys:String>
+    <sys:String x:Key="Str_TbEvents">Log Error</sys:String>
+
+    <!-- Banner -->
+    <sys:String x:Key="Str_CopyIp">Salin IP</sys:String>
+    <sys:String x:Key="Str_LangButton">ID / EN</sys:String>
+
+    <!-- Tabs -->
+    <sys:String x:Key="Str_TabClient">Mode Client (SMB)</sys:String>
+    <sys:String x:Key="Str_TabServer">Mode Server / Host</sys:String>
+    <sys:String x:Key="Str_TabLan">Printer LAN / WSD / IPP</sys:String>
+    <sys:String x:Key="Str_TabSpooler">Spooler &amp; Printer</sys:String>
+    <sys:String x:Key="Str_TabCatalog">Kamus 15 Error</sys:String>
+    <sys:String x:Key="Str_TabEvents">Log Error Windows</sys:String>
+
+    <!-- Tab 1: Client -->
+    <sys:String x:Key="Str_GrpClientConn"> Koneksi Printer Sharing (Win 11 ↔ Win 10) </sys:String>
+    <sys:String x:Key="Str_LblServerIp">IP PC Server / Host:</sys:String>
+    <sys:String x:Key="Str_LblShareName">Nama Share (ShareName):</sys:String>
+    <sys:String x:Key="Str_LblUserOpt">Username (Opsional):</sys:String>
+    <sys:String x:Key="Str_LblPassOpt">Password (Opsional):</sys:String>
+    <sys:String x:Key="Str_BtnScanDiag">Scan Diagnosis</sys:String>
+    <sys:String x:Key="Str_BtnFixConnect">Perbaiki &amp; Sambungkan Otomatis</sys:String>
+    <sys:String x:Key="Str_BtnInstallAutoRec">Pasang Auto-Reconnect</sys:String>
+    <sys:String x:Key="Str_BtnRemoveAutoRec">Hapus Auto-Reconnect</sys:String>
+
+    <sys:String x:Key="Str_GrpLocalPort"> Metode Local Port (Anti-Hilang Saat Restart Spooler &amp; 0x00000709) </sys:String>
+    <sys:String x:Key="Str_LblInstalledDriver">Driver Terinstall:</sys:String>
+    <sys:String x:Key="Str_LblLocalPrinterName">Nama Printer di PC Ini:</sys:String>
+    <sys:String x:Key="Str_BtnRefresh">Refresh</sys:String>
+    <sys:String x:Key="Str_BtnInstallLocalPort">Pasang via Local Port</sys:String>
+
+    <!-- Tab 2: Server -->
+    <sys:String x:Key="Str_GrpHostConfig"> Konfigurasi PC Host Printer (Win 10 &amp; Win 11) </sys:String>
+    <sys:String x:Key="Str_TxtHostDesc">Jalankan di PC tempat kabel printer tertancap langsung untuk membuka Firewall lintas subnet, SMB2, &amp; RPC Host.</sys:String>
+    <sys:String x:Key="Str_BtnScanHost">Scan Status Host</sys:String>
+    <sys:String x:Key="Str_BtnFixHost">Perbaiki Semua Konfigurasi Host</sys:String>
+    <sys:String x:Key="Str_BtnCopyHostInfo">Salin Info Host (IP + Share)</sys:String>
+
+    <sys:String x:Key="Str_GrpShareLocal"> Bagikan (Share) Printer Lokal </sys:String>
+    <sys:String x:Key="Str_LblSelectLocalPrinter">Pilih Printer Lokal:</sys:String>
+    <sys:String x:Key="Str_LblShareNoSpace">Nama Share (tanpa spasi):</sys:String>
+    <sys:String x:Key="Str_BtnEnableShare">Aktifkan Share Printer</sys:String>
+
+    <!-- Tab 3: LAN / WSD / IPP -->
+    <sys:String x:Key="Str_GrpLanDiag"> Diagnosis Port 9100 / LPR 515 / IPP 631 &amp; Konversi WSD (Anti-Offline) </sys:String>
+    <sys:String x:Key="Str_LblLanIp">IP Printer LAN / Server CUPS:</sys:String>
+    <sys:String x:Key="Str_LblIppPath">Path IPP / CUPS (Port 631):</sys:String>
+    <sys:String x:Key="Str_BtnScanLan">Scan LAN &amp; IPP</sys:String>
+    <sys:String x:Key="Str_BtnDisableSnmp">Matikan SNMP Semua Port</sys:String>
+    <sys:String x:Key="Str_LblConvertWsd">Konversi Printer WSD → TCP/IP 9100:</sys:String>
+    <sys:String x:Key="Str_BtnConvertWsd">Konversi ke TCP/IP (9100)</sys:String>
+
+    <sys:String x:Key="Str_GrpInstallLan"> Pasang Printer LAN Baru (RAW Port 9100 / LPR Port 515) </sys:String>
+    <sys:String x:Key="Str_LblProtocol">Protokol:</sys:String>
+    <sys:String x:Key="Str_LblLprQueue">LPR Queue:</sys:String>
+    <sys:String x:Key="Str_LblPrinterName">Nama Printer:</sys:String>
+    <sys:String x:Key="Str_BtnInstallLan">Pasang Printer LAN</sys:String>
+
+    <!-- Tab 4: Spooler -->
+    <sys:String x:Key="Str_GrpSpoolerMaint"> Pemeliharaan Print Spooler &amp; Driver </sys:String>
+    <sys:String x:Key="Str_BtnFixDriverCsr">Fix mscms.dll &amp; CSR</sys:String>
+    <sys:String x:Key="Str_BtnCleanSpooler">Bersihkan &amp; Restart Spooler</sys:String>
+    <sys:String x:Key="Str_BtnTestPage">Test Page</sys:String>
+
+    <!-- Tab 5: Error Catalog -->
+    <sys:String x:Key="Str_GrpErrorSearch"> Cari &amp; Perbaiki Berdasarkan Kode Error </sys:String>
+    <sys:String x:Key="Str_LblFilterCode">Filter Kode:</sys:String>
+    <sys:String x:Key="Str_TxtFilterHint">Pilih kode error di bawah lalu klik tombol perbaikan.</sys:String>
+    <sys:String x:Key="Str_BtnRunQuickFix">Jalankan Fix Error Terpilih</sys:String>
+
+    <!-- Tab 6: Event Logs -->
+    <sys:String x:Key="Str_GrpEventLogs"> Event Viewer (PrintService &amp; Print Spooler) </sys:String>
+    <sys:String x:Key="Str_TxtEventDesc">Membaca log error terbaru dari Windows Event Viewer dan menerjemahkan kodenya otomatis.</sys:String>
+    <sys:String x:Key="Str_BtnLoadEvents">Muat Log Error Terbaru</sys:String>
+
+    <!-- DataGrid Headers -->
+    <sys:String x:Key="Str_ColCategory">Kategori</sys:String>
+    <sys:String x:Key="Str_ColCheck">Pemeriksaan</sys:String>
+    <sys:String x:Key="Str_ColStatus">Status</sys:String>
+    <sys:String x:Key="Str_ColDetail">Hasil Detail</sys:String>
+    <sys:String x:Key="Str_ColAction">Saran / Tindakan</sys:String>
+
+    <sys:String x:Key="Str_ColPrinterName">Nama Printer</sys:String>
+    <sys:String x:Key="Str_ColDriver">Driver</sys:String>
+    <sys:String x:Key="Str_ColPort">Port</sys:String>
+    <sys:String x:Key="Str_ColShared">Di-Share</sys:String>
+
+    <sys:String x:Key="Str_ColErrorCode">Kode Error</sys:String>
+    <sys:String x:Key="Str_ColIssue">Masalah</sys:String>
+    <sys:String x:Key="Str_ColRootCause">Penyebab Utama</sys:String>
+    <sys:String x:Key="Str_ColAutoFix">Perbaikan Otomatis</sys:String>
+
+    <sys:String x:Key="Str_ColTime">Waktu</sys:String>
+    <sys:String x:Key="Str_ColId">ID</sys:String>
+    <sys:String x:Key="Str_ColLevel">Level</sys:String>
+    <sys:String x:Key="Str_ColAnalysis">Analisis &amp; Saran</sys:String>
+    <sys:String x:Key="Str_ColLogMessage">Pesan Log</sys:String>
+
+    <!-- Console & Footer -->
+    <sys:String x:Key="Str_ConsoleTitle">Konsol Log Aktivitas:</sys:String>
+    <sys:String x:Key="Str_BtnCopyLog">Salin Log</sys:String>
+    <sys:String x:Key="Str_BtnClearLog">Bersihkan</sys:String>
+    <sys:String x:Key="Str_StatusReady">Siap.</sys:String>
+
+</ResourceDictionary>

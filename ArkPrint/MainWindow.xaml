@@ -1,7 +1,7 @@
 <Window x:Class="ArkPrint.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="ArkPrint 2.0 - [Diagnosis &amp; Perbaikan Printer Jaringan]"
+        Title="{DynamicResource Str_WindowTitle}"
         Height="640" Width="1040" MinHeight="500" MinWidth="780"
         ResizeMode="CanResize"
         WindowStyle="SingleBorderWindow"
@@ -23,31 +23,35 @@
         <!-- 1. CLASSIC MENU BAR -->
         <Border Grid.Row="0" Background="{StaticResource ClassicFace}" BorderBrush="#ACA899" BorderThickness="0,0,0,1">
             <Menu Padding="2,1">
-                <MenuItem Header="_File">
-                    <MenuItem Header="Salin Alamat _IP Lokal" Click="BtnCopyIp_Click"/>
-                    <MenuItem Header="Salin _Info Host (IP &amp; Share)" Click="BtnCopyHostInfo_Click"/>
+                <MenuItem Header="{DynamicResource Str_MenuFile}">
+                    <MenuItem Header="{DynamicResource Str_MenuCopyIp}" Click="BtnCopyIp_Click"/>
+                    <MenuItem Header="{DynamicResource Str_MenuCopyHost}" Click="BtnCopyHostInfo_Click"/>
                     <Separator/>
-                    <MenuItem Header="_Keluar" InputGestureText="Alt+F4" Click="MenuExit_Click"/>
+                    <MenuItem Header="{DynamicResource Str_MenuExit}" InputGestureText="Alt+F4" Click="MenuExit_Click"/>
                 </MenuItem>
-                <MenuItem Header="_Diagnosis">
-                    <MenuItem Header="Scan Mode _Client (SMB)" Click="ToolbarScanClient_Click"/>
-                    <MenuItem Header="Scan Mode _Server / Host" Click="ToolbarScanServer_Click"/>
-                    <MenuItem Header="Scan Printer _LAN / WSD / IPP 631" Click="ToolbarScanLan_Click"/>
+                <MenuItem Header="{DynamicResource Str_MenuDiag}">
+                    <MenuItem Header="{DynamicResource Str_MenuScanClient}" Click="ToolbarScanClient_Click"/>
+                    <MenuItem Header="{DynamicResource Str_MenuScanServer}" Click="ToolbarScanServer_Click"/>
+                    <MenuItem Header="{DynamicResource Str_MenuScanLan}" Click="ToolbarScanLan_Click"/>
                     <Separator/>
-                    <MenuItem Header="Muat Log _Event Viewer Windows" Click="ToolbarEvents_Click"/>
+                    <MenuItem Header="{DynamicResource Str_MenuEvents}" Click="ToolbarEvents_Click"/>
                 </MenuItem>
-                <MenuItem Header="_Alat Perbaikan">
-                    <MenuItem Header="Perbaiki &amp; Sambungkan _Client Otomatis" Click="ToolbarFixClient_Click"/>
-                    <MenuItem Header="Perbaiki Konfigurasi _Host / Server" Click="BtnServerFixAll_Click"/>
+                <MenuItem Header="{DynamicResource Str_MenuTools}">
+                    <MenuItem Header="{DynamicResource Str_MenuFixClient}" Click="ToolbarFixClient_Click"/>
+                    <MenuItem Header="{DynamicResource Str_MenuFixHost}" Click="BtnServerFixAll_Click"/>
                     <Separator/>
-                    <MenuItem Header="Bersihkan Antrean &amp; _Restart Spooler" Click="BtnCleanSpooler_Click"/>
-                    <MenuItem Header="Fix Driver (_mscms.dll) &amp; Cache CSR" Click="BtnFixDriverCsr_Click"/>
-                    <MenuItem Header="Matikan _SNMP di Semua Port TCP/IP" Click="BtnDisableSnmp_Click"/>
+                    <MenuItem Header="{DynamicResource Str_MenuResetSpool}" Click="BtnCleanSpooler_Click"/>
+                    <MenuItem Header="{DynamicResource Str_MenuFixDriver}" Click="BtnFixDriverCsr_Click"/>
+                    <MenuItem Header="{DynamicResource Str_MenuDisableSnmp}" Click="BtnDisableSnmp_Click"/>
                 </MenuItem>
-                <MenuItem Header="_Bantuan">
-                    <MenuItem Header="_Kamus &amp; Fix 15 Kode Error" Click="ToolbarCatalog_Click"/>
+                <MenuItem Header="{DynamicResource Str_MenuLang}">
+                    <MenuItem x:Name="MenuLangId" Header="Bahasa Indonesia (ID)" IsCheckable="True" Click="MenuLangId_Click"/>
+                    <MenuItem x:Name="MenuLangEn" Header="English (EN)" IsCheckable="True" Click="MenuLangEn_Click"/>
+                </MenuItem>
+                <MenuItem Header="{DynamicResource Str_MenuHelp}">
+                    <MenuItem Header="{DynamicResource Str_MenuCatalog}" Click="ToolbarCatalog_Click"/>
                     <Separator/>
-                    <MenuItem Header="_Tentang ArkPrint..." Click="MenuAbout_Click"/>
+                    <MenuItem Header="{DynamicResource Str_MenuAbout}" Click="MenuAbout_Click"/>
                 </MenuItem>
             </Menu>
         </Border>
@@ -56,8 +60,7 @@
         <Border Grid.Row="1" Background="{StaticResource ClassicToolbarBg}" BorderBrush="#FFFFFF" BorderThickness="0,1,0,0">
             <Border BorderBrush="#ACA899" BorderThickness="0,0,0,1" Padding="4,3">
                 <WrapPanel>
-                    <!-- Icon 1: Scan Client (Magnifying glass + Printer) -->
-                    <Button x:Name="TbScanClient" Style="{StaticResource WinRarToolbarButton}" Click="ToolbarScanClient_Click" ToolTip="Buka &amp; Scan Mode Client">
+                    <Button x:Name="TbScanClient" Style="{StaticResource WinRarToolbarButton}" Click="ToolbarScanClient_Click">
                         <StackPanel>
                             <Canvas Width="26" Height="24" HorizontalAlignment="Center">
                                 <Rectangle Canvas.Left="5" Canvas.Top="2" Width="16" Height="7" Fill="#FFFDF0" Stroke="#404040" StrokeThickness="1"/>
@@ -66,26 +69,23 @@
                                 <Ellipse Canvas.Left="15" Canvas.Top="10" Width="8" Height="8" Fill="#66CCFF" Stroke="#0A246A" StrokeThickness="1.5"/>
                                 <Line X1="21" Y1="17" X2="25" Y2="22" Stroke="#0A246A" StrokeThickness="2"/>
                             </Canvas>
-                            <TextBlock Text="Scan Client" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                            <TextBlock Text="{DynamicResource Str_TbScanClient}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                         </StackPanel>
                     </Button>
 
-                    <!-- Icon 2: Auto Fix (Classic Gold/Green Wrench & Gear) -->
-                    <Button x:Name="TbFixClient" Style="{StaticResource WinRarToolbarButton}" Click="ToolbarFixClient_Click" ToolTip="Perbaiki &amp; Sambungkan Client Otomatis">
+                    <Button x:Name="TbFixClient" Style="{StaticResource WinRarToolbarButton}" Click="ToolbarFixClient_Click">
                         <StackPanel>
                             <Canvas Width="26" Height="24" HorizontalAlignment="Center">
                                 <Ellipse Canvas.Left="3" Canvas.Top="3" Width="18" Height="18" Fill="#FFD75E" Stroke="#8C5A00" StrokeThickness="1.2"/>
                                 <Polygon Points="8,12 11,16 19,7 17,5 11,13 9,10" Fill="#008000" Stroke="#004D00" StrokeThickness="0.8"/>
                             </Canvas>
-                            <TextBlock Text="Perbaiki" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                            <TextBlock Text="{DynamicResource Str_TbFix}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                         </StackPanel>
                     </Button>
 
-                    <!-- Classic 3D Vertical Separator -->
                     <Border Width="2" Margin="4,2" BorderBrush="#ACA899" BorderThickness="1,0,0,0" Background="#FFFFFF"/>
 
-                    <!-- Icon 3: Mode Host (Classic Beige Tower PC + Green Network) -->
-                    <Button x:Name="TbHostMode" Style="{StaticResource WinRarToolbarButton}" Click="ToolbarScanServer_Click" ToolTip="Buka &amp; Scan Mode Server / Host">
+                    <Button x:Name="TbHostMode" Style="{StaticResource WinRarToolbarButton}" Click="ToolbarScanServer_Click">
                         <StackPanel>
                             <Canvas Width="26" Height="24" HorizontalAlignment="Center">
                                 <Rectangle Canvas.Left="3" Canvas.Top="2" Width="18" Height="14" Fill="#D4D0C8" Stroke="#404040" StrokeThickness="1"/>
@@ -94,12 +94,11 @@
                                 <Rectangle Canvas.Left="5" Canvas.Top="19" Width="14" Height="3" Fill="#D4D0C8" Stroke="#404040" StrokeThickness="1"/>
                                 <Ellipse Canvas.Left="17" Canvas.Top="14" Width="7" Height="7" Fill="#00AA00" Stroke="#004D00" StrokeThickness="1"/>
                             </Canvas>
-                            <TextBlock Text="Mode Host" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                            <TextBlock Text="{DynamicResource Str_TbHost}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                         </StackPanel>
                     </Button>
 
-                    <!-- Icon 4: LAN / WSD / IPP (Classic Blue Globe + Cable) -->
-                    <Button x:Name="TbLanMode" Style="{StaticResource WinRarToolbarButton}" Click="ToolbarScanLan_Click" ToolTip="Printer LAN / Wi-Fi, Konversi WSD, LPR 515 &amp; IPP 631">
+                    <Button x:Name="TbLanMode" Style="{StaticResource WinRarToolbarButton}" Click="ToolbarScanLan_Click">
                         <StackPanel>
                             <Canvas Width="26" Height="24" HorizontalAlignment="Center">
                                 <Ellipse Canvas.Left="4" Canvas.Top="2" Width="18" Height="18" Fill="#4FA3E3" Stroke="#0A246A" StrokeThickness="1.2"/>
@@ -107,14 +106,13 @@
                                 <Line X1="4" Y1="11" X2="22" Y2="11" Stroke="#FFFFFF" StrokeThickness="1"/>
                                 <Rectangle Canvas.Left="2" Canvas.Top="18" Width="22" Height="4" Fill="#FFCC00" Stroke="#8C5A00" StrokeThickness="1"/>
                             </Canvas>
-                            <TextBlock Text="LAN / WSD" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                            <TextBlock Text="{DynamicResource Str_TbLan}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                         </StackPanel>
                     </Button>
 
                     <Border Width="2" Margin="4,2" BorderBrush="#ACA899" BorderThickness="1,0,0,0" Background="#FFFFFF"/>
 
-                    <!-- Icon 5: Clean Spooler (Classic Red/Yellow Reset & Trash) -->
-                    <Button x:Name="TbCleanSpooler" Style="{StaticResource WinRarToolbarButton}" Click="BtnCleanSpooler_Click" ToolTip="Bersihkan Antrean Macet &amp; Restart Print Spooler">
+                    <Button x:Name="TbCleanSpooler" Style="{StaticResource WinRarToolbarButton}" Click="BtnCleanSpooler_Click">
                         <StackPanel>
                             <Canvas Width="26" Height="24" HorizontalAlignment="Center">
                                 <Rectangle Canvas.Left="6" Canvas.Top="6" Width="14" Height="15" Fill="#F08080" Stroke="#8B0000" StrokeThickness="1.2"/>
@@ -123,26 +121,23 @@
                                 <Line X1="13" Y1="9" X2="13" Y2="18" Stroke="#FFFFFF" StrokeThickness="1.2"/>
                                 <Line X1="16" Y1="9" X2="16" Y2="18" Stroke="#FFFFFF" StrokeThickness="1.2"/>
                             </Canvas>
-                            <TextBlock Text="Reset Spool" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                            <TextBlock Text="{DynamicResource Str_TbResetSpool}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                         </StackPanel>
                     </Button>
 
-                    <!-- Icon 6: 15 Error Book (Iconic WinRAR 3-Book Stack!) -->
-                    <Button x:Name="TbCatalog" Style="{StaticResource WinRarToolbarButton}" Click="ToolbarCatalog_Click" ToolTip="Kamus &amp; Quick Fix 15 Kode Error">
+                    <Button x:Name="TbCatalog" Style="{StaticResource WinRarToolbarButton}" Click="ToolbarCatalog_Click">
                         <StackPanel>
                             <Canvas Width="26" Height="24" HorizontalAlignment="Center">
-                                <!-- WinRAR-inspired 3 stacked colored books! -->
                                 <Rectangle Canvas.Left="3" Canvas.Top="3" Width="20" Height="6" Fill="#9B309B" Stroke="#3B003B" StrokeThickness="1"/>
                                 <Rectangle Canvas.Left="3" Canvas.Top="9" Width="20" Height="6" Fill="#2B6CB0" Stroke="#0A246A" StrokeThickness="1"/>
                                 <Rectangle Canvas.Left="3" Canvas.Top="15" Width="20" Height="6" Fill="#2F855A" Stroke="#004D00" StrokeThickness="1"/>
                                 <Rectangle Canvas.Left="11" Canvas.Top="2" Width="4" Height="20" Fill="#ECC94B" Stroke="#744210" StrokeThickness="1"/>
                             </Canvas>
-                            <TextBlock Text="15 Error" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                            <TextBlock Text="{DynamicResource Str_TbCatalog}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                         </StackPanel>
                     </Button>
 
-                    <!-- Icon 7: Event Viewer Log (Classic Yellow Notepad) -->
-                    <Button x:Name="TbEvents" Style="{StaticResource WinRarToolbarButton}" Click="ToolbarEvents_Click" ToolTip="Baca Event Viewer Windows">
+                    <Button x:Name="TbEvents" Style="{StaticResource WinRarToolbarButton}" Click="ToolbarEvents_Click">
                         <StackPanel>
                             <Canvas Width="26" Height="24" HorizontalAlignment="Center">
                                 <Rectangle Canvas.Left="5" Canvas.Top="2" Width="16" Height="20" Fill="#FFFFCC" Stroke="#808000" StrokeThickness="1.2"/>
@@ -150,14 +145,14 @@
                                 <Line X1="8" Y1="11" X2="18" Y2="11" Stroke="#404040" StrokeThickness="1"/>
                                 <Line X1="8" Y1="15" X2="15" Y2="15" Stroke="#CC0000" StrokeThickness="1.5"/>
                             </Canvas>
-                            <TextBlock Text="Log Error" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                            <TextBlock Text="{DynamicResource Str_TbEvents}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                         </StackPanel>
                     </Button>
                 </WrapPanel>
             </Border>
         </Border>
 
-        <!-- 3. CLASSIC NAVY BANNER + ADDRESS / SYSTEM INFO BAR -->
+        <!-- 3. CLASSIC NAVY BANNER + SYSTEM INFO + LANGUAGE SWITCHER -->
         <Border Grid.Row="2" Background="{StaticResource ClassicTitleGradient}" Padding="8,5" BorderBrush="#404040" BorderThickness="0,0,0,1">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -167,13 +162,14 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="ArkPrint 2.0" Foreground="#FFFFFF" FontWeight="Bold" FontSize="12.5"/>
                     <TextBlock Text="  |  " Foreground="#C1D2EE"/>
-                    <TextBlock x:Name="TxtOsInfo" Text="OS: Mendeteksi..." Foreground="#FFFFFF" FontSize="11.5"/>
+                    <TextBlock x:Name="TxtOsInfo" Text="OS: ..." Foreground="#FFFFFF" FontSize="11.5"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                     <Border Background="#FFFFFF" BorderBrush="#404040" BorderThickness="1" Padding="6,2" Margin="0,0,6,0">
                         <TextBlock x:Name="TxtLocalIp" Text="IP: ..." Foreground="#0A246A" FontWeight="Bold" FontSize="11.5" FontFamily="Consolas"/>
                     </Border>
-                    <Button Content="Salin IP" Style="{StaticResource ClassicButton}" Padding="8,2" MinHeight="20" Click="BtnCopyIp_Click"/>
+                    <Button Content="{DynamicResource Str_CopyIp}" Style="{StaticResource ClassicButton}" Padding="8,2" MinHeight="20" Margin="0,0,5,0" Click="BtnCopyIp_Click"/>
+                    <Button x:Name="BtnToggleLang" Content="{DynamicResource Str_LangButton}" Style="{StaticResource ClassicPrimaryButton}" Padding="8,2" MinHeight="20" Click="BtnToggleLang_Click" ToolTip="Switch Language: Bahasa Indonesia / English"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -182,7 +178,7 @@
         <TabControl x:Name="MainTabs" Grid.Row="3" Margin="6,6,6,4" Background="{StaticResource ClassicFace}" BorderBrush="#404040" BorderThickness="1">
 
             <!-- TAB 1: MODE CLIENT -->
-            <TabItem Header="Mode Client (SMB)">
+            <TabItem Header="{DynamicResource Str_TabClient}">
                 <Grid Margin="6">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -190,7 +186,7 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <GroupBox Grid.Row="0" Header=" Koneksi Printer Sharing (Win 11 ↔ Win 10) ">
+                    <GroupBox Grid.Row="0" Header="{DynamicResource Str_GrpClientConn}">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -206,36 +202,36 @@
                                 </Grid.ColumnDefinitions>
 
                                 <StackPanel Grid.Column="0" Margin="0,0,8,0">
-                                    <TextBlock Text="IP PC Server / Host:" Foreground="#000000" Margin="0,0,0,2"/>
-                                    <TextBox x:Name="TxtClientIp" ToolTip="Contoh: 192.168.1.10"/>
+                                    <TextBlock Text="{DynamicResource Str_LblServerIp}" Foreground="#000000" Margin="0,0,0,2"/>
+                                    <TextBox x:Name="TxtClientIp" ToolTip="192.168.1.10"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="1" Margin="0,0,8,0">
-                                    <TextBlock Text="Nama Share (ShareName):" Foreground="#000000" Margin="0,0,0,2"/>
-                                    <TextBox x:Name="TxtClientShare" ToolTip="Contoh: EpsonL3110"/>
+                                    <TextBlock Text="{DynamicResource Str_LblShareName}" Foreground="#000000" Margin="0,0,0,2"/>
+                                    <TextBox x:Name="TxtClientShare" ToolTip="EpsonL3110"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="2" Margin="0,0,8,0">
-                                    <TextBlock Text="Username (Opsional):" Foreground="#000000" Margin="0,0,0,2"/>
+                                    <TextBlock Text="{DynamicResource Str_LblUserOpt}" Foreground="#000000" Margin="0,0,0,2"/>
                                     <TextBox x:Name="TxtClientUser"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="3">
-                                    <TextBlock Text="Password (Opsional):" Foreground="#000000" Margin="0,0,0,2"/>
+                                    <TextBlock Text="{DynamicResource Str_LblPassOpt}" Foreground="#000000" Margin="0,0,0,2"/>
                                     <PasswordBox x:Name="TxtClientPass"/>
                                 </StackPanel>
                             </Grid>
 
                             <WrapPanel Grid.Row="1" Margin="0,8,0,0">
-                                <Button x:Name="BtnClientScan" Content="Scan Diagnosis" Style="{StaticResource ClassicPrimaryButton}" Margin="0,0,6,0" Click="BtnClientScan_Click"/>
-                                <Button x:Name="BtnClientFixAll" Content="Perbaiki &amp; Sambungkan Otomatis" Style="{StaticResource ClassicSuccessButton}" Margin="0,0,6,0" Click="BtnClientFixAll_Click"/>
-                                <Button x:Name="BtnInstallAutoReconnect" Content="Pasang Auto-Reconnect" Style="{StaticResource ClassicButton}" Margin="0,0,6,0" Click="BtnInstallAutoReconnect_Click"/>
-                                <Button x:Name="BtnRemoveAutoReconnect" Content="Hapus Auto-Reconnect" Style="{StaticResource ClassicButton}" Click="BtnRemoveAutoReconnect_Click"/>
+                                <Button x:Name="BtnClientScan" Content="{DynamicResource Str_BtnScanDiag}" Style="{StaticResource ClassicPrimaryButton}" Margin="0,0,6,0" Click="BtnClientScan_Click"/>
+                                <Button x:Name="BtnClientFixAll" Content="{DynamicResource Str_BtnFixConnect}" Style="{StaticResource ClassicSuccessButton}" Margin="0,0,6,0" Click="BtnClientFixAll_Click"/>
+                                <Button x:Name="BtnInstallAutoReconnect" Content="{DynamicResource Str_BtnInstallAutoRec}" Style="{StaticResource ClassicButton}" Margin="0,0,6,0" Click="BtnInstallAutoReconnect_Click"/>
+                                <Button x:Name="BtnRemoveAutoReconnect" Content="{DynamicResource Str_BtnRemoveAutoRec}" Style="{StaticResource ClassicButton}" Click="BtnRemoveAutoReconnect_Click"/>
                             </WrapPanel>
                         </Grid>
                     </GroupBox>
 
-                    <GroupBox Grid.Row="1" Header=" Metode Local Port (Anti-Hilang Saat Restart Spooler &amp; 0x00000709) ">
+                    <GroupBox Grid.Row="1" Header="{DynamicResource Str_GrpLocalPort}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="1.5*"/>
@@ -245,25 +241,25 @@
                             </Grid.ColumnDefinitions>
 
                             <StackPanel Grid.Column="0" Margin="0,0,8,0">
-                                <TextBlock Text="Driver Terinstall:" Foreground="#000000" Margin="0,0,0,2"/>
+                                <TextBlock Text="{DynamicResource Str_LblInstalledDriver}" Foreground="#000000" Margin="0,0,0,2"/>
                                 <ComboBox x:Name="CmbDrivers"/>
                             </StackPanel>
 
                             <StackPanel Grid.Column="1" Margin="0,0,8,0">
-                                <TextBlock Text="Nama Printer di PC Ini:" Foreground="#000000" Margin="0,0,0,2"/>
-                                <TextBox x:Name="TxtLocalPrinterName" ToolTip="Opsional, misal: Epson_Kantor"/>
+                                <TextBlock Text="{DynamicResource Str_LblLocalPrinterName}" Foreground="#000000" Margin="0,0,0,2"/>
+                                <TextBox x:Name="TxtLocalPrinterName"/>
                             </StackPanel>
 
-                            <Button Grid.Column="2" Content="Refresh" Style="{StaticResource ClassicButton}" VerticalAlignment="Bottom" Margin="0,0,6,0" Click="BtnRefreshDrivers_Click"/>
-                            <Button x:Name="BtnInstallLocalPort" Grid.Column="3" Content="Pasang via Local Port" Style="{StaticResource ClassicSuccessButton}" VerticalAlignment="Bottom" Click="BtnInstallLocalPort_Click"/>
+                            <Button Grid.Column="2" Content="{DynamicResource Str_BtnRefresh}" Style="{StaticResource ClassicButton}" VerticalAlignment="Bottom" Margin="0,0,6,0" Click="BtnRefreshDrivers_Click"/>
+                            <Button x:Name="BtnInstallLocalPort" Grid.Column="3" Content="{DynamicResource Str_BtnInstallLocalPort}" Style="{StaticResource ClassicSuccessButton}" VerticalAlignment="Bottom" Click="BtnInstallLocalPort_Click"/>
                         </Grid>
                     </GroupBox>
 
                     <DataGrid Grid.Row="2" x:Name="GridClientResults">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Kategori" Binding="{Binding Category}" Width="85"/>
-                            <DataGridTextColumn Header="Pemeriksaan" Binding="{Binding CheckName}" Width="225"/>
-                            <DataGridTemplateColumn Header="Status" Width="95">
+                            <DataGridTextColumn x:Name="ColClientCategory" Header="Kategori" Binding="{Binding Category}" Width="85"/>
+                            <DataGridTextColumn x:Name="ColClientCheck" Header="Pemeriksaan" Binding="{Binding CheckName}" Width="225"/>
+                            <DataGridTemplateColumn x:Name="ColClientStatus" Header="Status" Width="95">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Border Background="{Binding Status, Converter={StaticResource StatusBgConverter}}"
@@ -276,12 +272,12 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="Hasil Detail" Binding="{Binding Detail}" Width="*">
+                            <DataGridTextColumn x:Name="ColClientDetail" Header="Hasil Detail" Binding="{Binding Detail}" Width="*">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
                                 </DataGridTextColumn.ElementStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Saran / Tindakan" Binding="{Binding Recommendation}" Width="*">
+                            <DataGridTextColumn x:Name="ColClientAction" Header="Saran / Tindakan" Binding="{Binding Recommendation}" Width="*">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
                                 </DataGridTextColumn.ElementStyle>
@@ -292,7 +288,7 @@
             </TabItem>
 
             <!-- TAB 2: MODE SERVER / HOST -->
-            <TabItem Header="Mode Server / Host">
+            <TabItem Header="{DynamicResource Str_TabServer}">
                 <Grid Margin="6">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -300,19 +296,18 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <GroupBox Grid.Row="0" Header=" Konfigurasi PC Host Printer (Win 10 &amp; Win 11) ">
+                    <GroupBox Grid.Row="0" Header="{DynamicResource Str_GrpHostConfig}">
                         <StackPanel>
-                            <TextBlock Text="Jalankan di PC tempat kabel printer tertancap langsung untuk membuka Firewall lintas subnet, SMB2, &amp; RPC Host."
-                                       Foreground="#000000" Margin="0,0,0,6"/>
+                            <TextBlock Text="{DynamicResource Str_TxtHostDesc}" Foreground="#000000" Margin="0,0,0,6"/>
                             <WrapPanel>
-                                <Button x:Name="BtnServerScan" Content="Scan Status Host" Style="{StaticResource ClassicPrimaryButton}" Margin="0,0,6,0" Click="BtnServerScan_Click"/>
-                                <Button x:Name="BtnServerFixAll" Content="Perbaiki Semua Konfigurasi Host" Style="{StaticResource ClassicSuccessButton}" Margin="0,0,6,0" Click="BtnServerFixAll_Click"/>
-                                <Button Content="Salin Info Host (IP + Share)" Style="{StaticResource ClassicButton}" Click="BtnCopyHostInfo_Click"/>
+                                <Button x:Name="BtnServerScan" Content="{DynamicResource Str_BtnScanHost}" Style="{StaticResource ClassicPrimaryButton}" Margin="0,0,6,0" Click="BtnServerScan_Click"/>
+                                <Button x:Name="BtnServerFixAll" Content="{DynamicResource Str_BtnFixHost}" Style="{StaticResource ClassicSuccessButton}" Margin="0,0,6,0" Click="BtnServerFixAll_Click"/>
+                                <Button Content="{DynamicResource Str_BtnCopyHostInfo}" Style="{StaticResource ClassicButton}" Click="BtnCopyHostInfo_Click"/>
                             </WrapPanel>
                         </StackPanel>
                     </GroupBox>
 
-                    <GroupBox Grid.Row="1" Header=" Bagikan (Share) Printer Lokal ">
+                    <GroupBox Grid.Row="1" Header="{DynamicResource Str_GrpShareLocal}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="1.5*"/>
@@ -321,24 +316,24 @@
                             </Grid.ColumnDefinitions>
 
                             <StackPanel Grid.Column="0" Margin="0,0,8,0">
-                                <TextBlock Text="Pilih Printer Lokal:" Foreground="#000000" Margin="0,0,0,2"/>
+                                <TextBlock Text="{DynamicResource Str_LblSelectLocalPrinter}" Foreground="#000000" Margin="0,0,0,2"/>
                                 <ComboBox x:Name="CmbHostPrinters"/>
                             </StackPanel>
 
                             <StackPanel Grid.Column="1" Margin="0,0,8,0">
-                                <TextBlock Text="Nama Share (tanpa spasi):" Foreground="#000000" Margin="0,0,0,2"/>
+                                <TextBlock Text="{DynamicResource Str_LblShareNoSpace}" Foreground="#000000" Margin="0,0,0,2"/>
                                 <TextBox x:Name="TxtHostShareName"/>
                             </StackPanel>
 
-                            <Button x:Name="BtnSharePrinter" Grid.Column="2" Content="Aktifkan Share Printer" Style="{StaticResource ClassicPrimaryButton}" VerticalAlignment="Bottom" Click="BtnSharePrinter_Click"/>
+                            <Button x:Name="BtnSharePrinter" Grid.Column="2" Content="{DynamicResource Str_BtnEnableShare}" Style="{StaticResource ClassicPrimaryButton}" VerticalAlignment="Bottom" Click="BtnSharePrinter_Click"/>
                         </Grid>
                     </GroupBox>
 
                     <DataGrid Grid.Row="2" x:Name="GridServerResults">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Kategori" Binding="{Binding Category}" Width="85"/>
-                            <DataGridTextColumn Header="Pemeriksaan" Binding="{Binding CheckName}" Width="225"/>
-                            <DataGridTemplateColumn Header="Status" Width="95">
+                            <DataGridTextColumn x:Name="ColServerCategory" Header="Kategori" Binding="{Binding Category}" Width="85"/>
+                            <DataGridTextColumn x:Name="ColServerCheck" Header="Pemeriksaan" Binding="{Binding CheckName}" Width="225"/>
+                            <DataGridTemplateColumn x:Name="ColServerStatus" Header="Status" Width="95">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Border Background="{Binding Status, Converter={StaticResource StatusBgConverter}}"
@@ -351,12 +346,12 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="Hasil Detail" Binding="{Binding Detail}" Width="*">
+                            <DataGridTextColumn x:Name="ColServerDetail" Header="Hasil Detail" Binding="{Binding Detail}" Width="*">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
                                 </DataGridTextColumn.ElementStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Saran / Tindakan" Binding="{Binding Recommendation}" Width="*">
+                            <DataGridTextColumn x:Name="ColServerAction" Header="Saran / Tindakan" Binding="{Binding Recommendation}" Width="*">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
                                 </DataGridTextColumn.ElementStyle>
@@ -367,7 +362,7 @@
             </TabItem>
 
             <!-- TAB 3: PRINTER LAN / WI-FI & IPP -->
-            <TabItem Header="Printer LAN / WSD / IPP">
+            <TabItem Header="{DynamicResource Str_TabLan}">
                 <Grid Margin="6">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -375,7 +370,7 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <GroupBox Grid.Row="0" Header=" Diagnosis Port 9100 / LPR 515 / IPP 631 &amp; Konversi WSD (Anti-Offline) ">
+                    <GroupBox Grid.Row="0" Header="{DynamicResource Str_GrpLanDiag}">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -390,17 +385,17 @@
                                 </Grid.ColumnDefinitions>
 
                                 <StackPanel Grid.Column="0" Margin="0,0,8,0">
-                                    <TextBlock Text="IP Printer LAN / Server CUPS:" Foreground="#000000" Margin="0,0,0,2"/>
-                                    <TextBox x:Name="TxtLanIp" ToolTip="Contoh: 192.168.1.50"/>
+                                    <TextBlock Text="{DynamicResource Str_LblLanIp}" Foreground="#000000" Margin="0,0,0,2"/>
+                                    <TextBox x:Name="TxtLanIp" ToolTip="192.168.1.50"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="1" Margin="0,0,8,0">
-                                    <TextBlock Text="Path IPP / CUPS (Port 631):" Foreground="#000000" Margin="0,0,0,2"/>
+                                    <TextBlock Text="{DynamicResource Str_LblIppPath}" Foreground="#000000" Margin="0,0,0,2"/>
                                     <TextBox x:Name="TxtIppPath" Text="printers/"/>
                                 </StackPanel>
 
-                                <Button x:Name="BtnLanScan" Grid.Column="2" Content="Scan LAN &amp; IPP" Style="{StaticResource ClassicPrimaryButton}" VerticalAlignment="Bottom" Margin="0,0,6,0" Click="BtnLanScan_Click"/>
-                                <Button x:Name="BtnDisableSnmp" Grid.Column="3" Content="Matikan SNMP Semua Port" Style="{StaticResource ClassicSuccessButton}" VerticalAlignment="Bottom" Click="BtnDisableSnmp_Click"/>
+                                <Button x:Name="BtnLanScan" Grid.Column="2" Content="{DynamicResource Str_BtnScanLan}" Style="{StaticResource ClassicPrimaryButton}" VerticalAlignment="Bottom" Margin="0,0,6,0" Click="BtnLanScan_Click"/>
+                                <Button x:Name="BtnDisableSnmp" Grid.Column="3" Content="{DynamicResource Str_BtnDisableSnmp}" Style="{StaticResource ClassicSuccessButton}" VerticalAlignment="Bottom" Click="BtnDisableSnmp_Click"/>
                             </Grid>
 
                             <Grid Grid.Row="1" Margin="0,6,0,0">
@@ -409,14 +404,14 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="Konversi Printer WSD → TCP/IP 9100:" Foreground="#000000" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Grid.Column="0" Text="{DynamicResource Str_LblConvertWsd}" Foreground="#000000" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                 <ComboBox x:Name="CmbWsdPrinters" Grid.Column="1" Margin="0,0,6,0"/>
-                                <Button x:Name="BtnConvertWsd" Grid.Column="2" Content="Konversi ke TCP/IP (9100)" Style="{StaticResource ClassicPrimaryButton}" Click="BtnConvertWsd_Click"/>
+                                <Button x:Name="BtnConvertWsd" Grid.Column="2" Content="{DynamicResource Str_BtnConvertWsd}" Style="{StaticResource ClassicPrimaryButton}" Click="BtnConvertWsd_Click"/>
                             </Grid>
                         </Grid>
                     </GroupBox>
 
-                    <GroupBox Grid.Row="1" Header=" Pasang Printer LAN Baru (RAW Port 9100 / LPR Port 515) ">
+                    <GroupBox Grid.Row="1" Header="{DynamicResource Str_GrpInstallLan}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="95"/>
@@ -427,7 +422,7 @@
                             </Grid.ColumnDefinitions>
 
                             <StackPanel Grid.Column="0" Margin="0,0,6,0">
-                                <TextBlock Text="Protokol:" Foreground="#000000" Margin="0,0,0,2"/>
+                                <TextBlock Text="{DynamicResource Str_LblProtocol}" Foreground="#000000" Margin="0,0,0,2"/>
                                 <ComboBox x:Name="CmbLanProtocol" SelectedIndex="0">
                                     <ComboBoxItem Content="RAW"/>
                                     <ComboBoxItem Content="LPR"/>
@@ -435,29 +430,29 @@
                             </StackPanel>
 
                             <StackPanel Grid.Column="1" Margin="0,0,6,0">
-                                <TextBlock Text="LPR Queue:" Foreground="#000000" Margin="0,0,0,2"/>
+                                <TextBlock Text="{DynamicResource Str_LblLprQueue}" Foreground="#000000" Margin="0,0,0,2"/>
                                 <TextBox x:Name="TxtLprQueue" Text="LP"/>
                             </StackPanel>
 
                             <StackPanel Grid.Column="2" Margin="0,0,6,0">
-                                <TextBlock Text="Driver Terinstall:" Foreground="#000000" Margin="0,0,0,2"/>
+                                <TextBlock Text="{DynamicResource Str_LblInstalledDriver}" Foreground="#000000" Margin="0,0,0,2"/>
                                 <ComboBox x:Name="CmbLanDrivers"/>
                             </StackPanel>
 
                             <StackPanel Grid.Column="3" Margin="0,0,6,0">
-                                <TextBlock Text="Nama Printer:" Foreground="#000000" Margin="0,0,0,2"/>
+                                <TextBlock Text="{DynamicResource Str_LblPrinterName}" Foreground="#000000" Margin="0,0,0,2"/>
                                 <TextBox x:Name="TxtLanPrinterName"/>
                             </StackPanel>
 
-                            <Button x:Name="BtnInstallLan" Grid.Column="4" Content="Pasang Printer LAN" Style="{StaticResource ClassicSuccessButton}" VerticalAlignment="Bottom" Click="BtnInstallLan_Click"/>
+                            <Button x:Name="BtnInstallLan" Grid.Column="4" Content="{DynamicResource Str_BtnInstallLan}" Style="{StaticResource ClassicSuccessButton}" VerticalAlignment="Bottom" Click="BtnInstallLan_Click"/>
                         </Grid>
                     </GroupBox>
 
                     <DataGrid Grid.Row="2" x:Name="GridLanResults">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Kategori" Binding="{Binding Category}" Width="90"/>
-                            <DataGridTextColumn Header="Pemeriksaan" Binding="{Binding CheckName}" Width="225"/>
-                            <DataGridTemplateColumn Header="Status" Width="95">
+                            <DataGridTextColumn x:Name="ColLanCategory" Header="Kategori" Binding="{Binding Category}" Width="90"/>
+                            <DataGridTextColumn x:Name="ColLanCheck" Header="Pemeriksaan" Binding="{Binding CheckName}" Width="225"/>
+                            <DataGridTemplateColumn x:Name="ColLanStatus" Header="Status" Width="95">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Border Background="{Binding Status, Converter={StaticResource StatusBgConverter}}"
@@ -470,12 +465,12 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="Hasil Detail" Binding="{Binding Detail}" Width="*">
+                            <DataGridTextColumn x:Name="ColLanDetail" Header="Hasil Detail" Binding="{Binding Detail}" Width="*">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
                                 </DataGridTextColumn.ElementStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Saran / Tindakan" Binding="{Binding Recommendation}" Width="*">
+                            <DataGridTextColumn x:Name="ColLanAction" Header="Saran / Tindakan" Binding="{Binding Recommendation}" Width="*">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
                                 </DataGridTextColumn.ElementStyle>
@@ -486,50 +481,50 @@
             </TabItem>
 
             <!-- TAB 4: SPOOLER & DAFTAR PRINTER -->
-            <TabItem Header="Spooler &amp; Printer">
+            <TabItem Header="{DynamicResource Str_TabSpooler}">
                 <Grid Margin="6">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <GroupBox Grid.Row="0" Header=" Pemeliharaan Print Spooler &amp; Driver ">
+                    <GroupBox Grid.Row="0" Header="{DynamicResource Str_GrpSpoolerMaint}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock x:Name="TxtSpoolerSummary" Text="Status Print Spooler: Memuat..." Foreground="#000000" FontWeight="Bold" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TxtSpoolerSummary" Text="Spooler: ..." Foreground="#000000" FontWeight="Bold" VerticalAlignment="Center"/>
                             <WrapPanel Grid.Column="1">
-                                <Button Content="Refresh" Style="{StaticResource ClassicButton}" Margin="0,0,5,0" Click="BtnRefreshPrinters_Click"/>
-                                <Button x:Name="BtnFixDriverCsr" Content="Fix mscms.dll &amp; CSR" Style="{StaticResource ClassicPrimaryButton}" Margin="0,0,5,0" Click="BtnFixDriverCsr_Click"/>
-                                <Button x:Name="BtnCleanSpooler" Content="Bersihkan &amp; Restart Spooler" Style="{StaticResource ClassicDangerButton}" Margin="0,0,5,0" Click="BtnCleanSpooler_Click"/>
-                                <Button x:Name="BtnTestPage" Content="Test Page" Style="{StaticResource ClassicSuccessButton}" Click="BtnTestPage_Click"/>
+                                <Button Content="{DynamicResource Str_BtnRefresh}" Style="{StaticResource ClassicButton}" Margin="0,0,5,0" Click="BtnRefreshPrinters_Click"/>
+                                <Button x:Name="BtnFixDriverCsr" Content="{DynamicResource Str_BtnFixDriverCsr}" Style="{StaticResource ClassicPrimaryButton}" Margin="0,0,5,0" Click="BtnFixDriverCsr_Click"/>
+                                <Button x:Name="BtnCleanSpooler" Content="{DynamicResource Str_BtnCleanSpooler}" Style="{StaticResource ClassicDangerButton}" Margin="0,0,5,0" Click="BtnCleanSpooler_Click"/>
+                                <Button x:Name="BtnTestPage" Content="{DynamicResource Str_BtnTestPage}" Style="{StaticResource ClassicSuccessButton}" Click="BtnTestPage_Click"/>
                             </WrapPanel>
                         </Grid>
                     </GroupBox>
 
                     <DataGrid Grid.Row="1" x:Name="GridPrinters">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Nama Printer" Binding="{Binding Name}" Width="1.4*"/>
-                            <DataGridTextColumn Header="Driver" Binding="{Binding DriverName}" Width="1.3*"/>
-                            <DataGridTextColumn Header="Port" Binding="{Binding PortName}" Width="1.2*"/>
-                            <DataGridTextColumn Header="Di-Share" Binding="{Binding SharedDisplay}" Width="120"/>
-                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="110"/>
+                            <DataGridTextColumn x:Name="ColPrName" Header="Nama Printer" Binding="{Binding Name}" Width="1.4*"/>
+                            <DataGridTextColumn x:Name="ColPrDriver" Header="Driver" Binding="{Binding DriverName}" Width="1.3*"/>
+                            <DataGridTextColumn x:Name="ColPrPort" Header="Port" Binding="{Binding PortName}" Width="1.2*"/>
+                            <DataGridTextColumn x:Name="ColPrShared" Header="Di-Share" Binding="{Binding SharedDisplay}" Width="120"/>
+                            <DataGridTextColumn x:Name="ColPrStatus" Header="Status" Binding="{Binding Status}" Width="110"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
             </TabItem>
 
             <!-- TAB 5: KAMUS & QUICK FIX 15 ERROR -->
-            <TabItem Header="Kamus 15 Error">
+            <TabItem Header="{DynamicResource Str_TabCatalog}">
                 <Grid Margin="6">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <GroupBox Grid.Row="0" Header=" Cari &amp; Perbaiki Berdasarkan Kode Error ">
+                    <GroupBox Grid.Row="0" Header="{DynamicResource Str_GrpErrorSearch}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
@@ -537,16 +532,16 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="Filter Kode:" Foreground="#000000" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Grid.Column="0" Text="{DynamicResource Str_LblFilterCode}" Foreground="#000000" VerticalAlignment="Center" Margin="0,0,8,0"/>
                             <TextBox x:Name="TxtErrorSearch" Grid.Column="1" Margin="0,0,10,0" TextChanged="TxtErrorSearch_TextChanged"/>
-                            <TextBlock Grid.Column="2" Text="Pilih kode error di bawah lalu klik tombol perbaikan." Foreground="#333333" VerticalAlignment="Center"/>
-                            <Button x:Name="BtnRunQuickFix" Grid.Column="3" Content="Jalankan Fix Error Terpilih" Style="{StaticResource ClassicSuccessButton}" Click="BtnRunQuickFix_Click"/>
+                            <TextBlock Grid.Column="2" Text="{DynamicResource Str_TxtFilterHint}" Foreground="#333333" VerticalAlignment="Center"/>
+                            <Button x:Name="BtnRunQuickFix" Grid.Column="3" Content="{DynamicResource Str_BtnRunQuickFix}" Style="{StaticResource ClassicSuccessButton}" Click="BtnRunQuickFix_Click"/>
                         </Grid>
                     </GroupBox>
 
                     <DataGrid Grid.Row="1" x:Name="GridErrorCatalog">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Kode Error" Binding="{Binding Code}" Width="145">
+                            <DataGridTextColumn x:Name="ColErrCode" Header="Kode Error" Binding="{Binding Code}" Width="145">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock">
                                         <Setter Property="FontWeight" Value="Bold"/>
@@ -554,18 +549,18 @@
                                     </Style>
                                 </DataGridTextColumn.ElementStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Kategori" Binding="{Binding Category}" Width="115"/>
-                            <DataGridTextColumn Header="Masalah" Binding="{Binding Title}" Width="190">
+                            <DataGridTextColumn x:Name="ColErrCat" Header="Kategori" Binding="{Binding Category}" Width="115"/>
+                            <DataGridTextColumn x:Name="ColErrTitle" Header="Masalah" Binding="{Binding Title}" Width="190">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="FontWeight" Value="Bold"/></Style>
                                 </DataGridTextColumn.ElementStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Penyebab Utama" Binding="{Binding RootCause}" Width="1.2*">
+                            <DataGridTextColumn x:Name="ColErrCause" Header="Penyebab Utama" Binding="{Binding RootCause}" Width="1.2*">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
                                 </DataGridTextColumn.ElementStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Perbaikan Otomatis" Binding="{Binding AutomatedAction}" Width="1.2*">
+                            <DataGridTextColumn x:Name="ColErrFix" Header="Perbaikan Otomatis" Binding="{Binding AutomatedAction}" Width="1.2*">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Foreground" Value="#006600"/></Style>
                                 </DataGridTextColumn.ElementStyle>
@@ -576,30 +571,30 @@
             </TabItem>
 
             <!-- TAB 6: LOG EVENT VIEWER -->
-            <TabItem Header="Log Error Windows">
+            <TabItem Header="{DynamicResource Str_TabEvents}">
                 <Grid Margin="6">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <GroupBox Grid.Row="0" Header=" Event Viewer (PrintService &amp; Print Spooler) ">
+                    <GroupBox Grid.Row="0" Header="{DynamicResource Str_GrpEventLogs}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="Membaca log error terbaru dari Windows Event Viewer dan menerjemahkan kodenya otomatis." Foreground="#000000" VerticalAlignment="Center"/>
-                            <Button x:Name="BtnLoadEvents" Grid.Column="1" Content="Muat Log Error Terbaru" Style="{StaticResource ClassicPrimaryButton}" Click="BtnLoadEvents_Click"/>
+                            <TextBlock Text="{DynamicResource Str_TxtEventDesc}" Foreground="#000000" VerticalAlignment="Center"/>
+                            <Button x:Name="BtnLoadEvents" Grid.Column="1" Content="{DynamicResource Str_BtnLoadEvents}" Style="{StaticResource ClassicPrimaryButton}" Click="BtnLoadEvents_Click"/>
                         </Grid>
                     </GroupBox>
 
                     <DataGrid Grid.Row="1" x:Name="GridEvents">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Waktu" Binding="{Binding TimeCreated}" Width="130"/>
-                            <DataGridTextColumn Header="ID" Binding="{Binding EventId}" Width="55"/>
-                            <DataGridTextColumn Header="Level" Binding="{Binding Level}" Width="80"/>
-                            <DataGridTextColumn Header="Analisis &amp; Saran" Binding="{Binding FriendlyHint}" Width="1.4*">
+                            <DataGridTextColumn x:Name="ColEvTime" Header="Waktu" Binding="{Binding TimeCreated}" Width="130"/>
+                            <DataGridTextColumn x:Name="ColEvId" Header="ID" Binding="{Binding EventId}" Width="55"/>
+                            <DataGridTextColumn x:Name="ColEvLevel" Header="Level" Binding="{Binding Level}" Width="80"/>
+                            <DataGridTextColumn x:Name="ColEvHint" Header="Analisis &amp; Saran" Binding="{Binding FriendlyHint}" Width="1.4*">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock">
                                         <Setter Property="TextWrapping" Value="Wrap"/>
@@ -608,7 +603,7 @@
                                     </Style>
                                 </DataGridTextColumn.ElementStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Pesan Log" Binding="{Binding Message}" Width="1.6*">
+                            <DataGridTextColumn x:Name="ColEvMsg" Header="Pesan Log" Binding="{Binding Message}" Width="1.6*">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
                                 </DataGridTextColumn.ElementStyle>
@@ -626,10 +621,10 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
             <Grid Grid.Row="0" Margin="0,0,0,2">
-                <TextBlock Text="Konsol Log Aktivitas:" Foreground="#0A246A" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/>
+                <TextBlock Text="{DynamicResource Str_ConsoleTitle}" Foreground="#0A246A" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button Content="Salin Log" Style="{StaticResource ClassicButton}" Padding="7,1" MinHeight="18" FontSize="10.5" Margin="0,0,4,0" Click="BtnCopyLog_Click"/>
-                    <Button Content="Bersihkan" Style="{StaticResource ClassicButton}" Padding="7,1" MinHeight="18" FontSize="10.5" Click="BtnClearLog_Click"/>
+                    <Button Content="{DynamicResource Str_BtnCopyLog}" Style="{StaticResource ClassicButton}" Padding="7,1" MinHeight="18" FontSize="10.5" Margin="0,0,4,0" Click="BtnCopyLog_Click"/>
+                    <Button Content="{DynamicResource Str_BtnClearLog}" Style="{StaticResource ClassicButton}" Padding="7,1" MinHeight="18" FontSize="10.5" Click="BtnClearLog_Click"/>
                 </StackPanel>
             </Grid>
             <Border Grid.Row="1" BorderBrush="#808080" BorderThickness="1,1,0,0">
@@ -668,7 +663,7 @@
 
                 <Border Grid.Column="0" BorderBrush="#808080" BorderThickness="1,1,0,0" Margin="0,0,3,0">
                     <Border BorderBrush="#FFFFFF" BorderThickness="0,0,1,1" Padding="5,1">
-                        <TextBlock x:Name="TxtStatusFooter" Text="Siap." Foreground="#000000" FontSize="11" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TxtStatusFooter" Text="{DynamicResource Str_StatusReady}" Foreground="#000000" FontSize="11" VerticalAlignment="Center"/>
                     </Border>
                 </Border>
 
@@ -680,7 +675,7 @@
 
                 <Border Grid.Column="2" BorderBrush="#808080" BorderThickness="1,1,0,0">
                     <Border BorderBrush="#FFFFFF" BorderThickness="0,0,1,1" Padding="5,1">
-                        <TextBlock x:Name="TxtAdminBadge" Text="Hak Akses: ..." Foreground="#0A246A" FontWeight="Bold" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TxtAdminBadge" Text="..." Foreground="#0A246A" FontWeight="Bold" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                 </Border>
             </Grid>

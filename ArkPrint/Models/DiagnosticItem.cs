@@ -1,3 +1,5 @@
+using ArkPrint.Services;
+
 namespace ArkPrint.Models;
 
 public enum DiagnosticStatus
@@ -19,7 +21,7 @@ public class DiagnosticItem
     public string StatusLabel => Status switch
     {
         DiagnosticStatus.Ok => "OK",
-        DiagnosticStatus.Warning => "PERINGATAN",
+        DiagnosticStatus.Warning => LocalizationService.Pick("PERINGATAN", "WARNING"),
         DiagnosticStatus.Error => "ERROR",
         _ => "INFO"
     };
@@ -34,7 +36,9 @@ public class PrinterInfo
     public string ShareName { get; set; } = string.Empty;
     public string Status { get; set; } = string.Empty;
     public bool IsWsdPort => PortName.StartsWith("WSD", StringComparison.OrdinalIgnoreCase);
-    public string SharedDisplay => Shared ? $"Ya ({ShareName})" : "Tidak";
+    public string SharedDisplay => Shared
+        ? LocalizationService.Pick($"Ya ({ShareName})", $"Yes ({ShareName})")
+        : LocalizationService.Pick("Tidak", "No");
 }
 
 public class EventLogEntryInfo

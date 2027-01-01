@@ -9,6 +9,8 @@ public class PrinterRepairService
     private const string TaskName = "AutoReconnectPrinterJaringan";
     private const string TaskDir = @"C:\ProgramData\PrinterAutoReconnect";
 
+    private static string L(string id, string en) => LocalizationService.Pick(id, en);
+
     public async Task<(bool Success, string Summary)> FixClientAllAsync(
         string targetIp,
         string shareName,
@@ -358,38 +360,50 @@ public class PrinterRepairService
             case "FIX_RPC_SHARING":
                 ApplyClientRegistryFixes(log);
                 await CleanSpoolerAndRestartAsync(log);
-                return (true, "Fix 0x0000011b (RpcAuthnLevelPrivacyEnabled = 0) dan restart Spooler selesai.");
+                return (true, L(
+                    "Fix 0x0000011b (RpcAuthnLevelPrivacyEnabled = 0) dan restart Spooler selesai.",
+                    "0x0000011b fix (RpcAuthnLevelPrivacyEnabled = 0) and Spooler restart complete."));
 
             case "FIX_0709":
                 ApplyClientRegistryFixes(log);
                 FixDefaultPrinterRegistry0709(log);
                 await CleanSpoolerAndRestartAsync(log);
-                return (true, "Fix 0x00000709 (RPC Named Pipe + PointAndPrint + kunci Default Printer) selesai.");
+                return (true, L(
+                    "Fix 0x00000709 (RPC Named Pipe + PointAndPrint + kunci Default Printer) selesai.",
+                    "0x00000709 fix (RPC Named Pipe + PointAndPrint + Default Printer key) complete."));
 
             case "FIX_0BC4":
                 ApplyClientRegistryFixes(log);
                 await EnsureCorePrintingServicesAsync(isServer: false, log);
                 await EnsureCorePrintingServicesAsync(isServer: true, log);
                 await FixDriverAndCsrCacheAsync(log);
-                return (true, "Fix 0x00000bc4 (RPC Named Pipe + Discovery FDResPub/fdPHost + bersih cache CSR) selesai.");
+                return (true, L(
+                    "Fix 0x00000bc4 (RPC Named Pipe + Discovery FDResPub/fdPHost + bersih cache CSR) selesai.",
+                    "0x00000bc4 fix (RPC Named Pipe + Discovery FDResPub/fdPHost + CSR cache clean) complete."));
 
             case "FIX_ACCESS_DENIED":
                 ApplyClientRegistryFixes(log);
                 await EnsureMscmsAndSpoolPermissionsAsync(log);
                 await ClearCachedCredentialsAsync(targetIp, log);
                 await CleanSpoolerAndRestartAsync(log);
-                return (true, "Fix 0x00000005 (Guest Auth, PointAndPrint, izin folder spool, & reset sesi SMB) selesai.");
+                return (true, L(
+                    "Fix 0x00000005 (Guest Auth, PointAndPrint, izin folder spool, & reset sesi SMB) selesai.",
+                    "0x00000005 fix (Guest Auth, PointAndPrint, spool ACL & SMB session reset) complete."));
 
             case "FIX_LOGON_FAILURE":
                 await ClearCachedCredentialsAsync(targetIp, log);
-                return (true, "Kredensial lama & sesi SMB telah dihapus (mengatasi 0x0000052e). Silakan masukkan username/password yang benar di Tab Mode Client.");
+                return (true, L(
+                    "Kredensial lama & sesi SMB telah dihapus (mengatasi 0x0000052e). Silakan masukkan username/password yang benar di Tab Mode Client.",
+                    "Old credentials & SMB sessions cleared (0x0000052e). Please re-enter the correct username/password in Client Mode tab."));
 
             case "FIX_CORE_SERVICES":
             case "FIX_06D9":
                 await EnsureCorePrintingServicesAsync(isServer: false, log);
                 await EnsureCorePrintingServicesAsync(isServer: true, log);
                 await FlushNetworkCachesAsync(log);
-                return (true, "Layanan MpsSvc (Windows Firewall), RpcEptMapper, RPCSS, Lanman, dan Spooler telah diaktifkan (mengatasi 0x000006d9 & 0x000006ba).");
+                return (true, L(
+                    "Layanan MpsSvc (Windows Firewall), RpcEptMapper, RPCSS, Lanman, dan Spooler telah diaktifkan (mengatasi 0x000006d9 & 0x000006ba).",
+                    "MpsSvc (Windows Firewall), RpcEptMapper, RPCSS, Lanman, and Spooler services started (fixes 0x000006d9 & 0x000006ba)."));
 
             case "FIX_NETWORK_SMB":
                 await SetPublicProfilesToPrivateAsync(log);
@@ -397,7 +411,9 @@ public class PrinterRepairService
                 await EnsureCorePrintingServicesAsync(isServer: true, log);
                 ApplyClientRegistryFixes(log);
                 await FlushNetworkCachesAsync(log);
-                return (true, "Fix 0x00000040 / 0x00000035 (Profil Private, layanan Lanman, SMB Guest/Signing, & Flush DNS/NetBIOS) selesai.");
+                return (true, L(
+                    "Fix 0x00000040 / 0x00000035 (Profil Private, layanan Lanman, SMB Guest/Signing, & Flush DNS/NetBIOS) selesai.",
+                    "0x00000040 / 0x00000035 fix (Private profile, Lanman services, SMB Guest/Signing & DNS/NetBIOS flush) complete."));
 
             case "FIX_DRIVER_CSR":
                 return await FixDriverAndCsrCacheAsync(log);
@@ -405,13 +421,17 @@ public class PrinterRepairService
             case "FIX_IO_ABORTED":
                 await DisableSnmpOnAllTcpIpPortsAsync(log);
                 await CleanSpoolerAndRestartAsync(log);
-                return (true, "Fix 0x000003e3 (bersihkan antrean macet, matikan SNMP port TCP/IP, & restart Spooler) selesai.");
+                return (true, L(
+                    "Fix 0x000003e3 (bersihkan antrean macet, matikan SNMP port TCP/IP, & restart Spooler) selesai.",
+                    "0x000003e3 fix (clear stuck queue, disable TCP/IP SNMP & restart Spooler) complete."));
 
             case "FIX_DISABLE_SNMP":
                 return await DisableSnmpOnAllTcpIpPortsAsync(log);
 
             default:
-                return (true, "Gunakan Tab 'Printer LAN / Wi-Fi' untuk menguji endpoint IPP/CUPS (Port 631) dan melihat kode HTTP 401/403/404.");
+                return (true, L(
+                    "Gunakan Tab 'Printer LAN / WSD / IPP' untuk menguji endpoint IPP/CUPS (Port 631) dan melihat kode HTTP 401/403/404.",
+                    "Use the 'LAN / WSD / IPP' tab to test Port 631 IPP/CUPS endpoints and inspect HTTP 401/403/404 status codes."));
         }
     }
 

@@ -11,141 +11,203 @@ public class PrinterDiagnosticsService
         PropertyNameCaseInsensitive = true
     };
 
+    private static string L(string id, string en) => LocalizationService.Pick(id, en);
+
     public static List<KnownErrorSolution> GetKnownErrorCatalog() => new()
     {
         new KnownErrorSolution
         {
             Code = "0x0000011b",
-            Category = "Sharing & RPC",
+            Category = L("Sharing & RPC", "Sharing & RPC"),
             Title = "RPC Privacy / PrintNightmare",
-            RootCause = "Kebijakan keamanan Windows Update memblokir koneksi printer sharing RPC tanpa enkripsi privacy.",
-            AutomatedAction = "Set RpcAuthnLevelPrivacyEnabled = 0 di Host & Client lalu restart Print Spooler.",
+            RootCause = L(
+                "Kebijakan keamanan Windows Update memblokir koneksi printer sharing RPC tanpa enkripsi privacy.",
+                "Windows Update security policy blocks RPC shared printer connections without privacy encryption."),
+            AutomatedAction = L(
+                "Set RpcAuthnLevelPrivacyEnabled = 0 di Host & Client lalu restart Print Spooler.",
+                "Set RpcAuthnLevelPrivacyEnabled = 0 on Host & Client and restart Print Spooler."),
             ActionKey = "FIX_RPC_SHARING"
         },
         new KnownErrorSolution
         {
             Code = "0x00000709",
-            Category = "Sharing & RPC",
+            Category = L("Sharing & RPC", "Sharing & RPC"),
             Title = "Invalid Printer Name / RPC Error (Win 11 22H2+)",
-            RootCause = "Windows 11 mengubah RPC printing dari Named Pipes ke RPC over TCP, atau izin registry Default Printer di HKCU terkunci.",
-            AutomatedAction = "Aktifkan RpcUseNamedPipeProtocol = 1, RpcProtocols = 7, PointAndPrint, & reset kunci Default Printer.",
+            RootCause = L(
+                "Windows 11 mengubah RPC printing dari Named Pipes ke RPC over TCP, atau izin registry Default Printer di HKCU terkunci.",
+                "Windows 11 switched RPC printing from Named Pipes to RPC over TCP, or HKCU default printer registry key is locked."),
+            AutomatedAction = L(
+                "Aktifkan RpcUseNamedPipeProtocol = 1, RpcProtocols = 7, PointAndPrint, & reset kunci Default Printer.",
+                "Enable RpcUseNamedPipeProtocol = 1, RpcProtocols = 7, PointAndPrint & reset Default Printer key."),
             ActionKey = "FIX_0709"
         },
         new KnownErrorSolution
         {
             Code = "0x00000bc4",
-            Category = "Sharing & RPC",
+            Category = L("Sharing & RPC", "Sharing & RPC"),
             Title = "No Printers Were Found",
-            RootCause = "Protokol RPC Named Pipe nonaktif di Windows 11 22H2+, atau layanan Network Discovery (FDResPub/SSDPSRV) & cache CSR bermasalah.",
-            AutomatedAction = "Aktifkan RPC Named Pipe, nyalakan service Discovery (FDResPub/fdPHost), & bersihkan cache CSR.",
+            RootCause = L(
+                "Protokol RPC Named Pipe nonaktif di Windows 11 22H2+, atau layanan Network Discovery (FDResPub/SSDPSRV) & cache CSR bermasalah.",
+                "RPC Named Pipes disabled on Win 11 22H2+, or Network Discovery services (FDResPub/fdPHost) & CSR cache are stale."),
+            AutomatedAction = L(
+                "Aktifkan RPC Named Pipe, nyalakan service Discovery (FDResPub/fdPHost), & bersihkan cache CSR.",
+                "Enable RPC Named Pipe, start Discovery services (FDResPub/fdPHost) & clear CSR cache."),
             ActionKey = "FIX_0BC4"
         },
         new KnownErrorSolution
         {
             Code = "0x00000005",
-            Category = "Autentikasi",
+            Category = L("Autentikasi", "Authentication"),
             Title = "Access is Denied",
-            RootCause = "Blokir SMB Guest (Win 11 24H2), Point-and-Print dibatasi hanya Admin, kredensial lama nyangkut, atau izin folder spool rusak.",
-            AutomatedAction = "Aktifkan AllowInsecureGuestAuth = 1, PointAndPrint, perbaiki izin folder spool\\PRINTERS, & reset sesi SMB.",
+            RootCause = L(
+                "Blokir SMB Guest (Win 11 24H2), Point-and-Print dibatasi hanya Admin, kredensial lama nyangkut, atau izin folder spool rusak.",
+                "SMB Guest blocked (Win 11 24H2), Point-and-Print restricted to Admins, stale credentials, or spool folder ACL broken."),
+            AutomatedAction = L(
+                "Aktifkan AllowInsecureGuestAuth = 1, PointAndPrint, perbaiki izin folder spool\\PRINTERS, & reset sesi SMB.",
+                "Enable AllowInsecureGuestAuth = 1, PointAndPrint, repair spool\\PRINTERS ACL & reset SMB session."),
             ActionKey = "FIX_ACCESS_DENIED"
         },
         new KnownErrorSolution
         {
             Code = "0x0000052e",
-            Category = "Autentikasi",
-            Title = "Logon Failure (Username / Password Salah)",
-            RootCause = "Kredensial Windows Host yang tersimpan di Credential Manager salah atau kedaluwarsa.",
-            AutomatedAction = "Hapus kredensial lama di Credential Manager & sesi net use (masukkan ulang username/password di Tab Mode Client).",
+            Category = L("Autentikasi", "Authentication"),
+            Title = L("Logon Failure (Username / Password Salah)", "Logon Failure (Invalid Username / Password)"),
+            RootCause = L(
+                "Kredensial Windows Host yang tersimpan di Credential Manager salah atau kedaluwarsa.",
+                "Saved Windows Host credentials in Credential Manager are incorrect or expired."),
+            AutomatedAction = L(
+                "Hapus kredensial lama di Credential Manager & sesi net use (masukkan ulang username/password di Tab Mode Client).",
+                "Remove stale credentials & net use sessions (re-enter username/password in Client Mode tab)."),
             ActionKey = "FIX_LOGON_FAILURE"
         },
         new KnownErrorSolution
         {
             Code = "0x000006ba",
-            Category = "Jaringan & Service",
+            Category = L("Jaringan & Service", "Network & Service"),
             Title = "RPC Server Unavailable",
-            RootCause = "Service RPCSS/RpcEptMapper/Spooler mati, Port 135 diblokir Firewall, atau PC Host tidak dapat dijangkau.",
-            AutomatedAction = "Nyalakan layanan RPCSS, RpcEptMapper, Spooler, buka Firewall Port 135/445, & flush DNS.",
+            RootCause = L(
+                "Service RPCSS/RpcEptMapper/Spooler mati, Port 135 diblokir Firewall, atau PC Host tidak dapat dijangkau.",
+                "RPCSS/RpcEptMapper/Spooler service stopped, Port 135 blocked by Firewall, or Host PC unreachable."),
+            AutomatedAction = L(
+                "Nyalakan layanan RPCSS, RpcEptMapper, Spooler, buka Firewall Port 135/445, & flush DNS.",
+                "Start RPCSS, RpcEptMapper, Spooler services, open Firewall Ports 135/445 & flush DNS."),
             ActionKey = "FIX_CORE_SERVICES"
         },
         new KnownErrorSolution
         {
             Code = "0x000006d9",
-            Category = "Jaringan & Service",
+            Category = L("Jaringan & Service", "Network & Service"),
             Title = "No More Endpoints Available",
-            RootCause = "Layanan Windows Defender Firewall (MpsSvc) atau RPC Endpoint Mapper (RpcEptMapper) dalam keadaan mati/disabled.",
-            AutomatedAction = "Aktifkan & nyalakan layanan MpsSvc (Windows Firewall), RpcEptMapper, dan Spooler.",
+            RootCause = L(
+                "Layanan Windows Defender Firewall (MpsSvc) atau RPC Endpoint Mapper (RpcEptMapper) dalam keadaan mati/disabled.",
+                "Windows Defender Firewall (MpsSvc) or RPC Endpoint Mapper (RpcEptMapper) service is stopped/disabled."),
+            AutomatedAction = L(
+                "Aktifkan & nyalakan layanan MpsSvc (Windows Firewall), RpcEptMapper, dan Spooler.",
+                "Enable & start MpsSvc (Windows Firewall), RpcEptMapper, and Spooler services."),
             ActionKey = "FIX_06D9"
         },
         new KnownErrorSolution
         {
             Code = "0x00000040",
-            Category = "Jaringan & Service",
+            Category = L("Jaringan & Service", "Network & Service"),
             Title = "Network Name No Longer Available",
-            RootCause = "SMB Signing Win 11 24H2 memutus sesi, cache NetBIOS/DNS basi, atau koneksi jaringan terputus sementara.",
-            AutomatedAction = "Matikan SMB RequireSecuritySignature, aktifkan Guest Auth, flush DNS & NetBIOS cache.",
+            RootCause = L(
+                "SMB Signing Win 11 24H2 memutus sesi, cache NetBIOS/DNS basi, atau koneksi jaringan terputus sementara.",
+                "Win 11 24H2 SMB Signing drops session, stale NetBIOS/DNS cache, or intermittent network link."),
+            AutomatedAction = L(
+                "Matikan SMB RequireSecuritySignature, aktifkan Guest Auth, flush DNS & NetBIOS cache.",
+                "Disable SMB RequireSecuritySignature, enable Guest Auth, flush DNS & NetBIOS cache."),
             ActionKey = "FIX_NETWORK_SMB"
         },
         new KnownErrorSolution
         {
             Code = "0x00000035 / Error 53",
-            Category = "Jaringan & Service",
+            Category = L("Jaringan & Service", "Network & Service"),
             Title = "Network Path Was Not Found",
-            RootCause = "Profil jaringan masih Public, Firewall memblokir lintas subnet, atau service Workstation/Server (Lanman) mati.",
-            AutomatedAction = "Ubah profil jaringan ke Private, nyalakan LanmanWorkstation & LanmanServer, buka Firewall, & flush DNS.",
+            RootCause = L(
+                "Profil jaringan masih Public, Firewall memblokir lintas subnet, atau service Workstation/Server (Lanman) mati.",
+                "Network profile is set to Public, Firewall blocks cross-subnet access, or Workstation/Server service stopped."),
+            AutomatedAction = L(
+                "Ubah profil jaringan ke Private, nyalakan LanmanWorkstation & LanmanServer, buka Firewall, & flush DNS.",
+                "Switch network profile to Private, start LanmanWorkstation & LanmanServer, open Firewall & flush DNS."),
             ActionKey = "FIX_NETWORK_SMB"
         },
         new KnownErrorSolution
         {
             Code = "0x00000002",
-            Category = "Driver & Spooler",
+            Category = L("Driver & Spooler", "Driver & Spooler"),
             Title = "Cannot Find the File Specified",
-            RootCause = "Cache registry Client Side Rendering (CSR) atau file antrean Spooler korup setelah update/restart.",
-            AutomatedAction = "Bersihkan file spool\\PRINTERS, hapus cache CSR korup, dan restart Print Spooler.",
+            RootCause = L(
+                "Cache registry Client Side Rendering (CSR) atau file antrean Spooler korup setelah update/restart.",
+                "Corrupt Client Side Rendering (CSR) registry cache or stuck spool files after update/restart."),
+            AutomatedAction = L(
+                "Bersihkan file spool\\PRINTERS, hapus cache CSR korup, dan restart Print Spooler.",
+                "Clear spool\\PRINTERS files, remove corrupt CSR registry cache & restart Print Spooler."),
             ActionKey = "FIX_DRIVER_CSR"
         },
         new KnownErrorSolution
         {
             Code = "0x0000007c / 0x0000007e",
-            Category = "Driver & Spooler",
+            Category = L("Driver & Spooler", "Driver & Spooler"),
             Title = "Module / Driver Not Found (mscms.dll)",
-            RootCause = "File sistem mscms.dll hilang dari folder driver spool\\drivers\\x64\\3\\ atau paket driver korup.",
-            AutomatedAction = "Salin ulang mscms.dll dari System32 ke folder driver spool, bersihkan cache CSR, & restart Spooler.",
+            RootCause = L(
+                "File sistem mscms.dll hilang dari folder driver spool\\drivers\\x64\\3\\ atau paket driver korup.",
+                "System file mscms.dll is missing from spool\\drivers\\x64\\3\\ or printer driver package is corrupt."),
+            AutomatedAction = L(
+                "Salin ulang mscms.dll dari System32 ke folder driver spool, bersihkan cache CSR, & restart Spooler.",
+                "Copy mscms.dll from System32 to spool driver folder, clean CSR cache & restart Spooler."),
             ActionKey = "FIX_DRIVER_CSR"
         },
         new KnownErrorSolution
         {
             Code = "0x000003e3",
-            Category = "Driver & Spooler",
+            Category = L("Driver & Spooler", "Driver & Spooler"),
             Title = "I/O Operation Aborted",
-            RootCause = "Antrean cetak hang, koneksi jaringan terputus saat kirim data, atau SNMP Status di port TCP/IP mengganggu komunikasi.",
-            AutomatedAction = "Bersihkan antrean macet, matikan SNMP Status pada semua port TCP/IP, dan restart Print Spooler.",
+            RootCause = L(
+                "Antrean cetak hang, koneksi jaringan terputus saat kirim data, atau SNMP Status di port TCP/IP mengganggu komunikasi.",
+                "Print queue hung, connection interrupted mid-job, or TCP/IP port SNMP Status causing communication abort."),
+            AutomatedAction = L(
+                "Bersihkan antrean macet, matikan SNMP Status pada semua port TCP/IP, dan restart Print Spooler.",
+                "Clear stuck queue, disable SNMP Status on all TCP/IP ports & restart Print Spooler."),
             ActionKey = "FIX_IO_ABORTED"
         },
         new KnownErrorSolution
         {
             Code = "WSD Offline",
-            Category = "Printer LAN / Wi-Fi",
-            Title = "Status Offline (Masalah Port WSD)",
-            RootCause = "Windows memasang printer LAN/Wi-Fi memakai port WSD dinamis yang sering menjadi Offline saat IP berubah atau PC restart.",
-            AutomatedAction = "Matikan SNMP Status di semua port TCP/IP & gunakan Tab 'Printer LAN / Wi-Fi' untuk konversi WSD → TCP/IP 9100.",
+            Category = L("Printer LAN / Wi-Fi", "LAN / Wi-Fi Printer"),
+            Title = L("Status Offline (Masalah Port WSD)", "Printer Offline (WSD Port Issue)"),
+            RootCause = L(
+                "Windows memasang printer LAN/Wi-Fi memakai port WSD dinamis yang sering menjadi Offline saat IP berubah atau PC restart.",
+                "Windows installed the LAN/Wi-Fi printer on a dynamic WSD port that frequently goes Offline on IP change or reboot."),
+            AutomatedAction = L(
+                "Matikan SNMP Status di semua port TCP/IP & gunakan Tab 'Printer LAN / WSD / IPP' untuk konversi WSD → TCP/IP 9100.",
+                "Disable SNMP on all TCP/IP ports & use 'LAN / WSD / IPP' tab to convert WSD → Standard TCP/IP Port 9100."),
             ActionKey = "FIX_DISABLE_SNMP"
         },
         new KnownErrorSolution
         {
             Code = "Timeout 9100 / LPR 515",
-            Category = "Printer LAN / Wi-Fi",
+            Category = L("Printer LAN / Wi-Fi", "LAN / Wi-Fi Printer"),
             Title = "Connection Timeout (Port 9100 / LPR 515)",
-            RootCause = "IP printer berubah (DHCP), SNMP Status Enabled menyebabkan timeout palsu, atau printer hanya mendukung LPR 515.",
-            AutomatedAction = "Matikan SNMP Status di semua port TCP/IP & uji konektivitas Port 9100 / 515 di Tab 'Printer LAN / Wi-Fi'.",
+            RootCause = L(
+                "IP printer berubah (DHCP), SNMP Status Enabled menyebabkan timeout palsu, atau printer hanya mendukung LPR 515.",
+                "Printer IP changed via DHCP, SNMP Status Enabled causes false timeouts, or device only supports LPR 515."),
+            AutomatedAction = L(
+                "Matikan SNMP Status di semua port TCP/IP & uji konektivitas Port 9100 / 515 di Tab 'Printer LAN / WSD / IPP'.",
+                "Disable SNMP on all TCP/IP ports & test Port 9100 / 515 connectivity in 'LAN / WSD / IPP' tab."),
             ActionKey = "FIX_DISABLE_SNMP"
         },
         new KnownErrorSolution
         {
             Code = "IPP / CUPS 401/403/404",
-            Category = "Printer LAN / Wi-Fi",
+            Category = L("Printer LAN / Wi-Fi", "LAN / Wi-Fi Printer"),
             Title = "IPP / CUPS HTTP Error (401, 403, 404)",
-            RootCause = "401 = butuh login CUPS; 403 = IP diblokir cupsd.conf; 404 = path /printers/NamaQueue salah.",
-            AutomatedAction = "Gunakan Tab 'Printer LAN / Wi-Fi' untuk menguji langsung endpoint Port 631 & melihat kode HTTP persisnya.",
+            RootCause = L(
+                "401 = butuh login CUPS; 403 = IP diblokir cupsd.conf; 404 = path /printers/NamaQueue salah.",
+                "401 = CUPS auth required; 403 = IP blocked by cupsd.conf; 404 = wrong /printers/QueueName path."),
+            AutomatedAction = L(
+                "Gunakan Tab 'Printer LAN / WSD / IPP' untuk menguji langsung endpoint Port 631 & melihat kode HTTP persisnya.",
+                "Use 'LAN / WSD / IPP' tab to directly probe Port 631 and inspect the exact HTTP status code."),
             ActionKey = "INFO_OPEN_LAN_TAB"
         }
     };
@@ -857,36 +919,52 @@ public class PrinterDiagnosticsService
     {
         var msg = ev.Message ?? string.Empty;
         if (msg.Contains("0x0000011b", StringComparison.OrdinalIgnoreCase))
-            return "0x0000011b (RPC Privacy) → Set RpcAuthnLevelPrivacyEnabled = 0 di Host & Client.";
+            return L("0x0000011b (RPC Privacy) → Set RpcAuthnLevelPrivacyEnabled = 0 di Host & Client.",
+                "0x0000011b (RPC Privacy) → Set RpcAuthnLevelPrivacyEnabled = 0 on Host & Client.");
         if (msg.Contains("0x00000709", StringComparison.OrdinalIgnoreCase))
-            return "0x00000709 (Invalid Name / RPC) → Aktifkan RpcUseNamedPipeProtocol = 1 atau gunakan Local Port.";
+            return L("0x00000709 (Invalid Name / RPC) → Aktifkan RpcUseNamedPipeProtocol = 1 atau gunakan Local Port.",
+                "0x00000709 (Invalid Name / RPC) → Enable RpcUseNamedPipeProtocol = 1 or use Local Port.");
         if (msg.Contains("0x00000bc4", StringComparison.OrdinalIgnoreCase))
-            return "0x00000bc4 (No Printers Found) → Aktifkan RPC Named Pipe, Discovery (FDResPub), & bersihkan cache CSR.";
+            return L("0x00000bc4 (No Printers Found) → Aktifkan RPC Named Pipe, Discovery (FDResPub), & bersihkan cache CSR.",
+                "0x00000bc4 (No Printers Found) → Enable RPC Named Pipe, Discovery (FDResPub) & clean CSR cache.");
         if (msg.Contains("0x00000005", StringComparison.OrdinalIgnoreCase))
-            return "0x00000005 (Access Denied) → Aktifkan AllowInsecureGuestAuth, PointAndPrint, & cek kredensial.";
+            return L("0x00000005 (Access Denied) → Aktifkan AllowInsecureGuestAuth, PointAndPrint, & cek kredensial.",
+                "0x00000005 (Access Denied) → Enable AllowInsecureGuestAuth, PointAndPrint & verify credentials.");
         if (msg.Contains("0x0000052e", StringComparison.OrdinalIgnoreCase) || msg.Contains("1326"))
-            return "0x0000052e (Logon Failure) → Username/password PC Host salah; hapus kredensial lama & login ulang.";
+            return L("0x0000052e (Logon Failure) → Username/password PC Host salah; hapus kredensial lama & login ulang.",
+                "0x0000052e (Logon Failure) → Host username/password is wrong; clear old credentials & re-authenticate.");
         if (msg.Contains("0x000006ba", StringComparison.OrdinalIgnoreCase))
-            return "0x000006ba (RPC Unavailable) → Pastikan Spooler/RPCSS aktif & Port 135 terbuka di Firewall.";
+            return L("0x000006ba (RPC Unavailable) → Pastikan Spooler/RPCSS aktif & Port 135 terbuka di Firewall.",
+                "0x000006ba (RPC Unavailable) → Ensure Spooler/RPCSS are running & Port 135 is open in Firewall.");
         if (msg.Contains("0x000006d9", StringComparison.OrdinalIgnoreCase))
-            return "0x000006d9 (No More Endpoints) → Nyalakan layanan Windows Defender Firewall (MpsSvc) & RpcEptMapper.";
+            return L("0x000006d9 (No More Endpoints) → Nyalakan layanan Windows Defender Firewall (MpsSvc) & RpcEptMapper.",
+                "0x000006d9 (No More Endpoints) → Start Windows Defender Firewall (MpsSvc) & RpcEptMapper services.");
         if (msg.Contains("0x00000040", StringComparison.OrdinalIgnoreCase) || msg.Contains("0x00000035", StringComparison.OrdinalIgnoreCase))
-            return "0x00000040 / 0x00000035 → Cek Ping, Port 445, profil Private, SMB Signing, & flush DNS.";
+            return L("0x00000040 / 0x00000035 → Cek Ping, Port 445, profil Private, SMB Signing, & flush DNS.",
+                "0x00000040 / 0x00000035 → Check Ping, Port 445, Private profile, SMB Signing & flush DNS.");
         if (msg.Contains("0x00000002", StringComparison.OrdinalIgnoreCase))
-            return "0x00000002 (File Not Found) → Bersihkan antrean spool & cache registry CSR.";
+            return L("0x00000002 (File Not Found) → Bersihkan antrean spool & cache registry CSR.",
+                "0x00000002 (File Not Found) → Clear spool queue & corrupt CSR registry cache.");
         if (msg.Contains("0x0000007e", StringComparison.OrdinalIgnoreCase) || msg.Contains("0x0000007c", StringComparison.OrdinalIgnoreCase))
-            return "0x0000007c / 0x0000007e → Salin mscms.dll ke spool\\drivers\\x64\\3\\ & perbaiki driver.";
+            return L("0x0000007c / 0x0000007e → Salin mscms.dll ke spool\\drivers\\x64\\3\\ & perbaiki driver.",
+                "0x0000007c / 0x0000007e → Restore mscms.dll to spool\\drivers\\x64\\3\\ & repair driver.");
         if (msg.Contains("0x000003e3", StringComparison.OrdinalIgnoreCase))
-            return "0x000003e3 (I/O Aborted) → Bersihkan antrean, matikan SNMP di port TCP/IP, & restart Spooler.";
+            return L("0x000003e3 (I/O Aborted) → Bersihkan antrean, matikan SNMP di port TCP/IP, & restart Spooler.",
+                "0x000003e3 (I/O Aborted) → Clear queue, disable SNMP on TCP/IP ports & restart Spooler.");
         if (ev.EventId == 7031 || ev.EventId == 7034)
-            return "Print Spooler crash mendadak → Bersihkan file corrupt di spool\\PRINTERS & jalankan Fix Driver/CSR.";
+            return L("Print Spooler crash mendadak → Bersihkan file corrupt di spool\\PRINTERS & jalankan Fix Driver/CSR.",
+                "Print Spooler crashed unexpectedly → Clear corrupt files in spool\\PRINTERS & run Driver/CSR Fix.");
         if (ev.EventId == 7036)
-            return "Print Spooler baru saja berubah status (Start/Stop). Gunakan Local Port atau Auto-Reconnect agar printer tidak hilang.";
+            return L("Print Spooler baru saja berubah status (Start/Stop). Gunakan Local Port atau Auto-Reconnect agar printer tidak hilang.",
+                "Print Spooler service state changed (Start/Stop). Use Local Port or Auto-Reconnect so printers stay persistent.");
         if (ev.EventId == 372 || ev.EventId == 6161)
-            return "Dokumen gagal dicetak → Bersihkan antrean macet dan pastikan printer tidak Offline / WSD.";
+            return L("Dokumen gagal dicetak → Bersihkan antrean macet dan pastikan printer tidak Offline / WSD.",
+                "Document failed to print → Clear stuck queue and verify printer is not Offline / WSD.");
         if (ev.EventId == 215 || ev.EventId == 600 || ev.EventId == 808)
-            return "Masalah driver printer → Jalankan Fix Driver/mscms.dll atau install driver sesuai arsitektur OS.";
+            return L("Masalah driver printer → Jalankan Fix Driver/mscms.dll atau install driver sesuai arsitektur OS.",
+                "Printer driver issue → Run Fix Driver/mscms.dll or install matching OS architecture driver.");
 
-        return "Periksa pesan log dan gunakan Tab 'Kamus & Fix 15 Error' atau Scan Mode Client/Server.";
+        return L("Periksa pesan log dan gunakan Tab 'Kamus 15 Error' atau Scan Mode Client/Server.",
+            "Review log message and use '15 Error Guide' tab or run Client/Server diagnostics.");
     }
 }

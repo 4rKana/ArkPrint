@@ -4,6 +4,11 @@
              xmlns:conv="clr-namespace:ArkPrint.Converters"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Lang.ID.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
         <conv:StatusToBackgroundConverter x:Key="StatusBgConverter"/>
         <conv:StatusToForegroundConverter x:Key="StatusFgConverter"/>
 
@@ -316,5 +321,6 @@
             <Setter Property="BorderBrush" Value="#808080"/>
             <Setter Property="BorderThickness" Value="1"/>
         </Style>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

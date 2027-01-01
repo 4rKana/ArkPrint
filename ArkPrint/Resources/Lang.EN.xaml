@@ -1,0 +1,141 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Window & Menu -->
+    <sys:String x:Key="Str_WindowTitle">ArkPrint 2.0 - [Network Printer Diagnostics &amp; Repair]</sys:String>
+    <sys:String x:Key="Str_MenuFile">_File</sys:String>
+    <sys:String x:Key="Str_MenuCopyIp">Copy Local _IP Address</sys:String>
+    <sys:String x:Key="Str_MenuCopyHost">Copy _Host Info (IP &amp; Share)</sys:String>
+    <sys:String x:Key="Str_MenuExit">E_xit</sys:String>
+
+    <sys:String x:Key="Str_MenuDiag">_Diagnostics</sys:String>
+    <sys:String x:Key="Str_MenuScanClient">Scan _Client Mode (SMB)</sys:String>
+    <sys:String x:Key="Str_MenuScanServer">Scan _Server / Host Mode</sys:String>
+    <sys:String x:Key="Str_MenuScanLan">Scan _LAN / WSD / IPP 631 Printer</sys:String>
+    <sys:String x:Key="Str_MenuEvents">Load Windows _Event Viewer Logs</sys:String>
+
+    <sys:String x:Key="Str_MenuTools">_Repair Tools</sys:String>
+    <sys:String x:Key="Str_MenuFixClient">Auto-Fix &amp; Connect _Client</sys:String>
+    <sys:String x:Key="Str_MenuFixHost">Fix All _Host / Server Settings</sys:String>
+    <sys:String x:Key="Str_MenuResetSpool">Clear Print Queue &amp; _Restart Spooler</sys:String>
+    <sys:String x:Key="Str_MenuFixDriver">Fix Driver (_mscms.dll) &amp; CSR Cache</sys:String>
+    <sys:String x:Key="Str_MenuDisableSnmp">Disable _SNMP on All TCP/IP Ports</sys:String>
+
+    <sys:String x:Key="Str_MenuLang">_Language</sys:String>
+    <sys:String x:Key="Str_MenuHelp">_Help</sys:String>
+    <sys:String x:Key="Str_MenuCatalog">15 Error _Codes &amp; Quick Fix</sys:String>
+    <sys:String x:Key="Str_MenuAbout">_About ArkPrint...</sys:String>
+
+    <!-- Toolbar -->
+    <sys:String x:Key="Str_TbScanClient">Scan Client</sys:String>
+    <sys:String x:Key="Str_TbFix">Auto Fix</sys:String>
+    <sys:String x:Key="Str_TbHost">Host Mode</sys:String>
+    <sys:String x:Key="Str_TbLan">LAN / WSD</sys:String>
+    <sys:String x:Key="Str_TbResetSpool">Reset Spool</sys:String>
+    <sys:String x:Key="Str_TbCatalog">15 Errors</sys:String>
+    <sys:String x:Key="Str_TbEvents">Event Logs</sys:String>
+
+    <!-- Banner -->
+    <sys:String x:Key="Str_CopyIp">Copy IP</sys:String>
+    <sys:String x:Key="Str_LangButton">EN / ID</sys:String>
+
+    <!-- Tabs -->
+    <sys:String x:Key="Str_TabClient">Client Mode (SMB)</sys:String>
+    <sys:String x:Key="Str_TabServer">Server / Host Mode</sys:String>
+    <sys:String x:Key="Str_TabLan">LAN / WSD / IPP</sys:String>
+    <sys:String x:Key="Str_TabSpooler">Spooler &amp; Printers</sys:String>
+    <sys:String x:Key="Str_TabCatalog">15 Error Guide</sys:String>
+    <sys:String x:Key="Str_TabEvents">Windows Event Logs</sys:String>
+
+    <!-- Tab 1: Client -->
+    <sys:String x:Key="Str_GrpClientConn"> Shared Printer Connection (Win 11 ↔ Win 10) </sys:String>
+    <sys:String x:Key="Str_LblServerIp">Server / Host IP:</sys:String>
+    <sys:String x:Key="Str_LblShareName">Printer ShareName:</sys:String>
+    <sys:String x:Key="Str_LblUserOpt">Username (Optional):</sys:String>
+    <sys:String x:Key="Str_LblPassOpt">Password (Optional):</sys:String>
+    <sys:String x:Key="Str_BtnScanDiag">Run Diagnostics</sys:String>
+    <sys:String x:Key="Str_BtnFixConnect">Auto-Fix &amp; Connect</sys:String>
+    <sys:String x:Key="Str_BtnInstallAutoRec">Install Auto-Reconnect</sys:String>
+    <sys:String x:Key="Str_BtnRemoveAutoRec">Remove Auto-Reconnect</sys:String>
+
+    <sys:String x:Key="Str_GrpLocalPort"> Local Port Method (Survives Spooler Restart &amp; Fixes 0x00000709) </sys:String>
+    <sys:String x:Key="Str_LblInstalledDriver">Installed Driver:</sys:String>
+    <sys:String x:Key="Str_LblLocalPrinterName">Local Printer Name:</sys:String>
+    <sys:String x:Key="Str_BtnRefresh">Refresh</sys:String>
+    <sys:String x:Key="Str_BtnInstallLocalPort">Install via Local Port</sys:String>
+
+    <!-- Tab 2: Server -->
+    <sys:String x:Key="Str_GrpHostConfig"> Printer Host Configuration (Win 10 &amp; Win 11) </sys:String>
+    <sys:String x:Key="Str_TxtHostDesc">Run on the PC where the printer cable is directly plugged in to open Cross-Subnet Firewall, SMB2, &amp; Host RPC.</sys:String>
+    <sys:String x:Key="Str_BtnScanHost">Scan Host Status</sys:String>
+    <sys:String x:Key="Str_BtnFixHost">Fix All Host Settings</sys:String>
+    <sys:String x:Key="Str_BtnCopyHostInfo">Copy Host Info (IP + Share)</sys:String>
+
+    <sys:String x:Key="Str_GrpShareLocal"> Share Local Printer </sys:String>
+    <sys:String x:Key="Str_LblSelectLocalPrinter">Select Local Printer:</sys:String>
+    <sys:String x:Key="Str_LblShareNoSpace">ShareName (no spaces):</sys:String>
+    <sys:String x:Key="Str_BtnEnableShare">Enable Printer Sharing</sys:String>
+
+    <!-- Tab 3: LAN / WSD / IPP -->
+    <sys:String x:Key="Str_GrpLanDiag"> Port 9100 / LPR 515 / IPP 631 Diagnostics &amp; WSD Conversion (Anti-Offline) </sys:String>
+    <sys:String x:Key="Str_LblLanIp">LAN Printer / CUPS Server IP:</sys:String>
+    <sys:String x:Key="Str_LblIppPath">IPP / CUPS Path (Port 631):</sys:String>
+    <sys:String x:Key="Str_BtnScanLan">Scan LAN &amp; IPP</sys:String>
+    <sys:String x:Key="Str_BtnDisableSnmp">Disable SNMP All Ports</sys:String>
+    <sys:String x:Key="Str_LblConvertWsd">Convert WSD Printer → TCP/IP 9100:</sys:String>
+    <sys:String x:Key="Str_BtnConvertWsd">Convert to TCP/IP (9100)</sys:String>
+
+    <sys:String x:Key="Str_GrpInstallLan"> Install New LAN Printer (RAW Port 9100 / LPR Port 515) </sys:String>
+    <sys:String x:Key="Str_LblProtocol">Protocol:</sys:String>
+    <sys:String x:Key="Str_LblLprQueue">LPR Queue:</sys:String>
+    <sys:String x:Key="Str_LblPrinterName">Printer Name:</sys:String>
+    <sys:String x:Key="Str_BtnInstallLan">Install LAN Printer</sys:String>
+
+    <!-- Tab 4: Spooler -->
+    <sys:String x:Key="Str_GrpSpoolerMaint"> Print Spooler &amp; Driver Maintenance </sys:String>
+    <sys:String x:Key="Str_BtnFixDriverCsr">Fix mscms.dll &amp; CSR</sys:String>
+    <sys:String x:Key="Str_BtnCleanSpooler">Clear Queue &amp; Restart Spooler</sys:String>
+    <sys:String x:Key="Str_BtnTestPage">Test Page</sys:String>
+
+    <!-- Tab 5: Error Catalog -->
+    <sys:String x:Key="Str_GrpErrorSearch"> Search &amp; Fix by Error Code </sys:String>
+    <sys:String x:Key="Str_LblFilterCode">Filter Code:</sys:String>
+    <sys:String x:Key="Str_TxtFilterHint">Select an error code below then click the quick-fix button.</sys:String>
+    <sys:String x:Key="Str_BtnRunQuickFix">Run Quick Fix for Selected</sys:String>
+
+    <!-- Tab 6: Event Logs -->
+    <sys:String x:Key="Str_GrpEventLogs"> Event Viewer (PrintService &amp; Print Spooler) </sys:String>
+    <sys:String x:Key="Str_TxtEventDesc">Reads recent Windows Event Viewer printer errors and translates them automatically.</sys:String>
+    <sys:String x:Key="Str_BtnLoadEvents">Load Recent Error Logs</sys:String>
+
+    <!-- DataGrid Headers -->
+    <sys:String x:Key="Str_ColCategory">Category</sys:String>
+    <sys:String x:Key="Str_ColCheck">Check</sys:String>
+    <sys:String x:Key="Str_ColStatus">Status</sys:String>
+    <sys:String x:Key="Str_ColDetail">Detail</sys:String>
+    <sys:String x:Key="Str_ColAction">Recommendation / Action</sys:String>
+
+    <sys:String x:Key="Str_ColPrinterName">Printer Name</sys:String>
+    <sys:String x:Key="Str_ColDriver">Driver</sys:String>
+    <sys:String x:Key="Str_ColPort">Port</sys:String>
+    <sys:String x:Key="Str_ColShared">Shared</sys:String>
+
+    <sys:String x:Key="Str_ColErrorCode">Error Code</sys:String>
+    <sys:String x:Key="Str_ColIssue">Issue</sys:String>
+    <sys:String x:Key="Str_ColRootCause">Root Cause</sys:String>
+    <sys:String x:Key="Str_ColAutoFix">Automated Repair</sys:String>
+
+    <sys:String x:Key="Str_ColTime">Time</sys:String>
+    <sys:String x:Key="Str_ColId">ID</sys:String>
+    <sys:String x:Key="Str_ColLevel">Level</sys:String>
+    <sys:String x:Key="Str_ColAnalysis">Analysis &amp; Hint</sys:String>
+    <sys:String x:Key="Str_ColLogMessage">Windows Log Message</sys:String>
+
+    <!-- Console & Footer -->
+    <sys:String x:Key="Str_ConsoleTitle">Activity Log Console:</sys:String>
+    <sys:String x:Key="Str_BtnCopyLog">Copy Log</sys:String>
+    <sys:String x:Key="Str_BtnClearLog">Clear</sys:String>
+    <sys:String x:Key="Str_StatusReady">Ready.</sys:String>
+
+</ResourceDictionary>
